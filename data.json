@@ -1,0 +1,5007 @@
+{
+ "meta": {
+  "updated": "2026-12-07",
+  "window": "2025-12-07 — 2026-12-07",
+  "role": "SDE（Mid-level / SWE II）；DS/MLE 排除，Mobile/Frontend 标注",
+  "source_count": 129,
+  "in_scope_count": 115,
+  "recent_count": 6,
+  "p1_threads": 119,
+  "topic_count": 34,
+  "phone_count": 18,
+  "onsite_count": 22,
+  "privacy": "仅原创摘要和链接；不发布积分区原文、完整样例、评论或账号信息。"
+ },
+ "topics": [
+  {
+   "id": "calendar",
+   "title": "Pro Calendar：add / delete / lookup / isSlotFree",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "OOD",
+    "TreeMap / 区间",
+    "follow-up: 跨天 / 重复事件"
+   ],
+   "summary": "实现一个 Pro 的日历类：添加事件（返回 id）、按 id 查询/删除、按日期列出事件、给定客户请求的起止时间判断 pro 是否空闲。写完要自己写测试并跑通。",
+   "drill": "先问清：时间单位（int 时间戳即可）、区间开闭（[start,end) 让首尾相接不冲突）、事件能否重叠、同名事件 → 用 id。数据结构：HashMap<id,Event> + TreeMap<start,…>；isSlotFree 查前驱/后继或扫描重叠。最后一定要跑自己写的 test case。",
+   "links": [
+    {
+     "title": "本地 OA 平台 · tt1 Pro Calendar",
+     "url": "http://localhost:8770/?p=tt1",
+     "note": "按面经整理的多 part 判题版（只在本机可开）"
+    },
+    {
+     "title": "LC 729 · My Calendar I",
+     "url": "https://leetcode.com/problems/my-calendar-i/",
+     "note": "只覆盖“不重叠插入”这一块；原题允许重叠、还要查询/删除"
+    },
+    {
+     "title": "LC 731 · My Calendar II",
+     "url": "https://leetcode.com/problems/my-calendar-ii/",
+     "note": "相关：允许重叠后的计数思路"
+    }
+   ],
+   "follow": "原帖报告过的追问：事件跨多天怎么办（#452585、#549640）；两个事件同名 → 加 id（#452585）；重复事件 / 每周固定几天重复（#570798、#462468）；id 怎么生成（#445339）。“Assume few thousand users”（LC 1153866）。线段树、多 pro 并发是练习扩展，不是报告内容。",
+   "sources": [
+    {
+     "id": "569517",
+     "kind": "1p3a",
+     "date": "2019-11-11",
+     "url": "https://www.1point3acres.com/bbs/thread-569517-1-1.html",
+     "title": "Thumbtack新鲜面经",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "kind": "LeetCode Discuss",
+     "date": "2021-04-11",
+     "url": "https://leetcode.com/discuss/interview-question/1153866/thumbtack-phone-screen",
+     "title": "Phone screen: Pro calendar availability (add/get/delete/isSlotFree)",
+     "track": "SWE",
+     "stage": "电面",
+     "id": "lc-1153866"
+    },
+    {
+     "id": "570798",
+     "kind": "1p3a",
+     "date": "2019-11-15",
+     "url": "https://www.1point3acres.com/bbs/thread-570798-1-1.html",
+     "title": "Thumbtack 电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "767600",
+     "kind": "1p3a",
+     "date": "2021-06-05",
+     "url": "https://www.1point3acres.com/bbs/thread-767600-1-1.html",
+     "title": "Thumbtack电面挂经",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "565341",
+     "kind": "1p3a",
+     "date": "2019-10-29",
+     "url": "https://www.1point3acres.com/bbs/thread-565341-1-1.html",
+     "title": "thumbtack new grad电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "551222",
+     "kind": "1p3a",
+     "date": "2019-09-18",
+     "url": "https://www.1point3acres.com/bbs/thread-551222-1-1.html",
+     "title": "发个thumbtack的面经吧",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "549640",
+     "kind": "1p3a",
+     "date": "2019-09-12",
+     "url": "https://www.1point3acres.com/bbs/thread-549640-1-1.html",
+     "title": "[hide=180]Thumbtack 跪经[/hide]",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "545219",
+     "kind": "1p3a",
+     "date": "2019-08-25",
+     "url": "https://www.1point3acres.com/bbs/thread-545219-1-1.html",
+     "title": "Thumbtack 电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "460981",
+     "kind": "1p3a",
+     "date": "2018-11-27",
+     "url": "https://www.1point3acres.com/bbs/thread-460981-1-1.html",
+     "title": "Thumbtack电面面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "454709",
+     "kind": "1p3a",
+     "date": "2018-11-01",
+     "url": "https://www.1point3acres.com/bbs/thread-454709-1-1.html",
+     "title": "Thumbtack new grad 店面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "452585",
+     "kind": "1p3a",
+     "date": "2018-10-25",
+     "url": "https://www.1point3acres.com/bbs/thread-452585-1-1.html",
+     "title": "thumbtack电面跪经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "456152",
+     "kind": "1p3a",
+     "date": "2018-11-06",
+     "url": "https://www.1point3acres.com/bbs/thread-456152-1-1.html",
+     "title": "Thumbtack 两轮电面面筋",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "445339",
+     "kind": "1p3a",
+     "date": "2018-09-25",
+     "url": "https://www.1point3acres.com/bbs/thread-445339-1-1.html",
+     "title": "Thumbtack 图钉 Phone+Onsite+面经solution大回馈",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "462468",
+     "kind": "1p3a",
+     "date": "2018-12-02",
+     "url": "https://www.1point3acres.com/bbs/thread-462468-1-1.html",
+     "title": "thumb泰克昂赛跪经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "277770",
+     "kind": "1p3a",
+     "date": "2017-04-27",
+     "url": "https://www.1point3acres.com/bbs/thread-277770-1-1.html",
+     "title": "图钉店面和昂赛特",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "kind": "LeetCode Discuss",
+     "date": "2021",
+     "url": "https://leetcode.com/discuss/post/1442560/thumbtack-interview-question-segment-tree",
+     "title": "Calendar: pros block busy times; add returns id, events may overlap",
+     "track": "SWE",
+     "stage": "未注明",
+     "id": "lc-1442560"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 16,
+   "latest": "2021-06-05"
+  },
+  {
+   "id": "user-groups",
+   "title": "用户分组组合：属性 map 的全部子集 → 多用户 → 计数",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "Subsets / 回溯",
+    "位运算",
+    "笛卡尔积",
+    "HashMap 计数"
+   ],
+   "summary": "用户是一个属性 map，比如 {browser: chrome, device: mobile}。part 1 输出这个用户所属的全部分组（含“All users”，order 不同的视为同一组）；follow-up 换成多个用户，输出所有可能的组合；再要求统计每个分组有多少用户。",
+   "drill": "part 1 = LC78 子集（按 key 排序生成，组名规范化去重）。多用户：每个 key 的取值集合 ∪ {缺省} 做笛卡尔积，数量 = Π(|values|+1)。计数：每个用户枚举自己的 2^k 个子集放进 HashMap，不要拿每个候选组去扫所有用户。面试官会问“怎么验证输出个数对不对”（#297075），准备好公式。",
+   "links": [
+    {
+     "title": "本地 OA 平台 · tt2 User Group Combinations",
+     "url": "http://localhost:8770/?p=tt2",
+     "note": "按面经整理的多 part 判题版（只在本机可开）"
+    },
+    {
+     "title": "LC 78 · Subsets",
+     "url": "https://leetcode.com/problems/subsets/",
+     "note": "part 1 的核心；原题输入是 map、要规范化组名"
+    },
+    {
+     "title": "LC 77 · Combinations",
+     "url": "https://leetcode.com/problems/combinations/",
+     "note": "#294979 楼主说可以用 LC77 解"
+    }
+   ],
+   "follow": "原帖报告过的追问：输入变成多个用户（#515956、#459684、#297075、#333319、#307728）；输出每个组的用户数（#297075、#575868 2.3）。注意两种 follow-up 定义不同：#515956/#297075 输出的是跨用户的笛卡尔组合（会出现没人同时拥有的组合，计数可为 0）；#575868 是数每组的人数。面试时先问清楚。",
+   "sources": [
+    {
+     "id": "575868",
+     "kind": "1p3a",
+     "date": "2019-12-05",
+     "url": "https://www.1point3acres.com/bbs/thread-575868-1-1.html",
+     "title": "Thumbtack现场表演",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "557892",
+     "kind": "1p3a",
+     "date": "2019-10-08",
+     "url": "https://www.1point3acres.com/bbs/thread-557892-1-1.html",
+     "title": "Thumbtack 电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "515956",
+     "kind": "1p3a",
+     "date": "2019-04-16",
+     "url": "https://www.1point3acres.com/bbs/thread-515956-1-1.html",
+     "title": "Thumbtack 电话面试",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "459684",
+     "kind": "1p3a",
+     "date": "2018-11-20",
+     "url": "https://www.1point3acres.com/bbs/thread-459684-1-1.html",
+     "title": "thumbtack 电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "456741",
+     "kind": "1p3a",
+     "date": "2018-11-08",
+     "url": "https://www.1point3acres.com/bbs/thread-456741-1-1.html",
+     "title": "Thumbtack电面面经",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "448026",
+     "kind": "1p3a",
+     "date": "2018-10-07",
+     "url": "https://www.1point3acres.com/bbs/thread-448026-1-1.html",
+     "title": "Thumbtack 电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "333319",
+     "kind": "1p3a",
+     "date": "2018-02-27",
+     "url": "https://www.1point3acres.com/bbs/thread-333319-1-1.html",
+     "title": "图钉onsite",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "307728",
+     "kind": "1p3a",
+     "date": "2017-12-03",
+     "url": "https://www.1point3acres.com/bbs/thread-307728-1-1.html",
+     "title": "Thumbtack onsite 面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "297075",
+     "kind": "1p3a",
+     "date": "2017-10-09",
+     "url": "https://www.1point3acres.com/bbs/thread-297075-1-1.html",
+     "title": "Thumbtack电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "294979",
+     "kind": "1p3a",
+     "date": "2017-09-28",
+     "url": "https://www.1point3acres.com/bbs/thread-294979-1-1.html",
+     "title": "独角兽Thumbtack跪经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "283382",
+     "kind": "1p3a",
+     "date": "2017-06-19",
+     "url": "https://www.1point3acres.com/bbs/thread-283382-1-1.html",
+     "title": "图钉 电面",
+     "track": "SWE",
+     "stage": "电面"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 11,
+   "latest": "2019-12-05"
+  },
+  {
+   "id": "spellcheck",
+   "title": "Spellchecker：大小写 → 元音 → 重复字符",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "HashMap 归一化 key",
+    "字符串",
+    "逐步加需求"
+   ],
+   "summary": "给一个合法单词字典和一个输入词，判断能否自动纠正并返回候选：1) 大小写错误；2) 元音写错（aeiou 互换）；3) 字符重复（yaaallow）。需求一条一条加。输入本身在字典里时优先返回原词。",
+   "drill": "预处理：exact set、lowercase→words、lower+元音→'a' 的 key→words、再加“折叠连续重复字符”的 key。查询按优先级逐层查。注意 read/road 这种元音不同但同 key 的情况（#438312），以及 y 不算元音。代码要干净：把归一化写成可组合的小函数（#310092 特别提到）。",
+   "links": [
+    {
+     "title": "本地 OA 平台 · tt3 Spellchecker",
+     "url": "http://localhost:8770/?p=tt3",
+     "note": "按面经整理的多 part 判题版（只在本机可开）"
+    },
+    {
+     "title": "LC 966 · Vowel Spellchecker",
+     "url": "https://leetcode.com/problems/vowel-spellchecker/",
+     "note": "近似原题：覆盖大小写 + 元音两层（返回第一个匹配）；不含重复字符那层，也不返回全部候选"
+    }
+   ],
+   "follow": "各帖输出形式不一致：#304940/#438312 返回全部候选 [Yellow, YelloW]；#513269 多个时返回任意一个；#292607 没有匹配返回 NONE；#445339/#303656 要求精确/仅大小写匹配优先于元音匹配。重复规则：#304940 说“元音重复”，#511907/#305707/#310092 说任意连续重复字符。开写前先问清这三点。",
+   "sources": [
+    {
+     "id": "513269",
+     "kind": "1p3a",
+     "date": "2019-04-10",
+     "url": "https://www.1point3acres.com/bbs/thread-513269-1-1.html",
+     "title": "Thumbtack电面面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "511907",
+     "kind": "1p3a",
+     "date": "2019-04-08",
+     "url": "https://www.1point3acres.com/bbs/thread-511907-1-1.html",
+     "title": "Thumbtack 电面面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "479438",
+     "kind": "1p3a",
+     "date": "2019-02-08",
+     "url": "https://www.1point3acres.com/bbs/thread-479438-1-1.html",
+     "title": "Thumbtack",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "445339",
+     "kind": "1p3a",
+     "date": "2018-09-25",
+     "url": "https://www.1point3acres.com/bbs/thread-445339-1-1.html",
+     "title": "Thumbtack 图钉 Phone+Onsite+面经solution大回馈",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "438312",
+     "kind": "1p3a",
+     "date": "2018-08-15",
+     "url": "https://www.1point3acres.com/bbs/thread-438312-1-1.html",
+     "title": "Thumbtack新鲜面经及面经总结",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "438025",
+     "kind": "1p3a",
+     "date": "2018-08-13",
+     "url": "https://www.1point3acres.com/bbs/thread-438025-1-1.html",
+     "title": "Thumbtack 电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "310092",
+     "kind": "1p3a",
+     "date": "2017-12-15",
+     "url": "https://www.1point3acres.com/bbs/thread-310092-1-1.html",
+     "title": "图钉电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "305707",
+     "kind": "1p3a",
+     "date": "2017-11-21",
+     "url": "https://www.1point3acres.com/bbs/thread-305707-1-1.html",
+     "title": "图钉 电面+昂赛特面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "304940",
+     "kind": "1p3a",
+     "date": "2017-11-17",
+     "url": "https://www.1point3acres.com/bbs/thread-304940-1-1.html",
+     "title": "Thumbtack 店面面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "303656",
+     "kind": "1p3a",
+     "date": "2017-11-11",
+     "url": "https://www.1point3acres.com/bbs/thread-303656-1-1.html",
+     "title": "thumbtack 挂经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "300990",
+     "kind": "1p3a",
+     "date": "2017-10-28",
+     "url": "https://www.1point3acres.com/bbs/thread-300990-1-1.html",
+     "title": "Thumbtack newgrad 电面onsite",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "294979",
+     "kind": "1p3a",
+     "date": "2017-09-28",
+     "url": "https://www.1point3acres.com/bbs/thread-294979-1-1.html",
+     "title": "独角兽Thumbtack跪经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "292607",
+     "kind": "1p3a",
+     "date": "2017-09-13",
+     "url": "https://www.1point3acres.com/bbs/thread-292607-1-1.html",
+     "title": "Thumbtack 电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 13,
+   "latest": "2019-04-10"
+  },
+  {
+   "id": "todo-scheduler",
+   "title": "TodoList / 定时任务调度（到点回调）",
+   "round": "Coding",
+   "stage": "Onsite（也出现在电面）",
+   "patterns": [
+    "OOD",
+    "PriorityQueue by due time",
+    "tick() / 定时器",
+    "follow-up: 多线程"
+   ],
+   "summary": "设计 TodoList / 任务调度器：添加任务（描述、到期时间、callback URL）、标记完成、列出未完成 / 已完成任务、到期自动调用 callback 并标记完成；变体是实现 setTimeout(f, delay) + tick()。",
+   "drill": "先花时间确认需求（#551222 说光确认需求就用了半小时，重点是沟通）。核心：Map<id,Task> + 按 due 排序的最小堆；tick(now) 弹出所有到期且未完成的任务。提前完成的任务到点不再提醒（#441815）。写 test 时用可注入的时钟，别依赖系统时间（#213783 栽在这里）。",
+   "links": [
+    {
+     "title": "LC 2590 · Design a Todo List",
+     "url": "https://leetcode.com/problems/design-a-todo-list/",
+     "note": "相关 OOD（Premium）；没有到期回调"
+    },
+    {
+     "title": "Hello Interview · Job Scheduler",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler",
+     "note": "如果被拉到分布式版本"
+    }
+   ],
+   "follow": "原帖报告过的追问：到期 POST 到 web service（#208328）；多线程怎么写（#208328、#551222、#211286）；2 小时 product implementation 版本，做 todolist demo 再讨论分享（#207360）。",
+   "sources": [
+    {
+     "id": "737042",
+     "kind": "1p3a",
+     "date": "2021-03-24",
+     "url": "https://www.1point3acres.com/bbs/thread-737042-1-1.html",
+     "title": "Thumbtack店面挂",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "551222",
+     "kind": "1p3a",
+     "date": "2019-09-18",
+     "url": "https://www.1point3acres.com/bbs/thread-551222-1-1.html",
+     "title": "发个thumbtack的面经吧",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "551357",
+     "kind": "1p3a",
+     "date": "2019-09-18",
+     "url": "https://www.1point3acres.com/bbs/thread-551357-1-1.html",
+     "title": "找pro公司 安卓昂赛",
+     "track": "Mobile (Android)",
+     "stage": "Onsite"
+    },
+    {
+     "id": "511905",
+     "kind": "1p3a",
+     "date": "2019-04-08",
+     "url": "https://www.1point3acres.com/bbs/thread-511905-1-1.html",
+     "title": "Thumbtack Onsite面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "462763",
+     "kind": "1p3a",
+     "date": "2018-12-03",
+     "url": "https://www.1point3acres.com/bbs/thread-462763-1-1.html",
+     "title": "thumbtack 昂赛",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "441815",
+     "kind": "1p3a",
+     "date": "2018-09-07",
+     "url": "https://www.1point3acres.com/bbs/thread-441815-1-1.html",
+     "title": "图钉网前端昂赛",
+     "track": "Frontend",
+     "stage": "Onsite"
+    },
+    {
+     "id": "333319",
+     "kind": "1p3a",
+     "date": "2018-02-27",
+     "url": "https://www.1point3acres.com/bbs/thread-333319-1-1.html",
+     "title": "图钉onsite",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "301094",
+     "kind": "1p3a",
+     "date": "2017-10-29",
+     "url": "https://www.1point3acres.com/bbs/thread-301094-1-1.html",
+     "title": "Thumbtack新鲜昂赛面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "277770",
+     "kind": "1p3a",
+     "date": "2017-04-27",
+     "url": "https://www.1point3acres.com/bbs/thread-277770-1-1.html",
+     "title": "图钉店面和昂赛特",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "213783",
+     "kind": "1p3a",
+     "date": "2016-11-28",
+     "url": "https://www.1point3acres.com/bbs/thread-213783-1-1.html",
+     "title": "Thumbtack onsite跪经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "211286",
+     "kind": "1p3a",
+     "date": "2016-11-18",
+     "url": "https://www.1point3acres.com/bbs/thread-211286-1-1.html",
+     "title": "Thumbtack 跪经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "208328",
+     "kind": "1p3a",
+     "date": "2016-10-30",
+     "url": "https://www.1point3acres.com/bbs/thread-208328-1-1.html",
+     "title": "回馈地里 发个以前面的Thumbtack面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "207360",
+     "kind": "1p3a",
+     "date": "2016-10-24",
+     "url": "https://www.1point3acres.com/bbs/thread-207360-1-1.html",
+     "title": "thumbtack onsite",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "192173",
+     "kind": "1p3a",
+     "date": "2016-06-02",
+     "url": "https://www.1point3acres.com/bbs/thread-192173-1-1.html",
+     "title": "thumbtack onsite面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "174412",
+     "kind": "1p3a",
+     "date": "2016-02-27",
+     "url": "https://www.1point3acres.com/bbs/thread-174412-1-1.html",
+     "title": "Thumbtack onsite面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 15,
+   "latest": "2021-03-24"
+  },
+  {
+   "id": "tfidf",
+   "title": "TF-IDF：返回相关度最高的 top-k 文档",
+   "round": "Coding",
+   "stage": "Onsite",
+   "patterns": [
+    "HashMap",
+    "Heap top-k",
+    "读懂定义"
+   ],
+   "summary": "给一组文档和一组查询词，实现 TF、IDF 计算，返回 tf*idf 相关度最高的 k 篇文档。面试官会现场解释定义，但最好提前背熟。",
+   "drill": "提前把 TF / IDF / 平滑方式写熟，带测试跑一遍。好几个人栽在“觉得简单没练”（#211286）。follow-up 是输出 top 10 时优化时间和空间（#300990）→ 大小为 k 的堆。",
+   "links": [],
+   "follow": "原帖报告过的追问：最后输出 10 个相关值最大的文章，优化时间 / 空间（#300990）。",
+   "sources": [
+    {
+     "id": "511905",
+     "kind": "1p3a",
+     "date": "2019-04-08",
+     "url": "https://www.1point3acres.com/bbs/thread-511905-1-1.html",
+     "title": "Thumbtack Onsite面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "462763",
+     "kind": "1p3a",
+     "date": "2018-12-03",
+     "url": "https://www.1point3acres.com/bbs/thread-462763-1-1.html",
+     "title": "thumbtack 昂赛",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "301094",
+     "kind": "1p3a",
+     "date": "2017-10-29",
+     "url": "https://www.1point3acres.com/bbs/thread-301094-1-1.html",
+     "title": "Thumbtack新鲜昂赛面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "300990",
+     "kind": "1p3a",
+     "date": "2017-10-28",
+     "url": "https://www.1point3acres.com/bbs/thread-300990-1-1.html",
+     "title": "Thumbtack newgrad 电面onsite",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "213783",
+     "kind": "1p3a",
+     "date": "2016-11-28",
+     "url": "https://www.1point3acres.com/bbs/thread-213783-1-1.html",
+     "title": "Thumbtack onsite跪经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "211286",
+     "kind": "1p3a",
+     "date": "2016-11-18",
+     "url": "https://www.1point3acres.com/bbs/thread-211286-1-1.html",
+     "title": "Thumbtack 跪经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "208328",
+     "kind": "1p3a",
+     "date": "2016-10-30",
+     "url": "https://www.1point3acres.com/bbs/thread-208328-1-1.html",
+     "title": "回馈地里 发个以前面的Thumbtack面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "202203",
+     "kind": "1p3a",
+     "date": "2016-09-16",
+     "url": "https://www.1point3acres.com/bbs/thread-202203-1-1.html",
+     "title": "thumbtack 面试",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "174412",
+     "kind": "1p3a",
+     "date": "2016-02-27",
+     "url": "https://www.1point3acres.com/bbs/thread-174412-1-1.html",
+     "title": "Thumbtack onsite面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "原帖只给题名，具体打分公式以面试官说明为准",
+   "evidence": "historical",
+   "count": 9,
+   "latest": "2019-04-08"
+  },
+  {
+   "id": "ngram",
+   "title": "N-gram / K-gram 计数",
+   "round": "Coding",
+   "stage": "电面 / Onsite",
+   "patterns": [
+    "HashMap 计数",
+    "滑动窗口",
+    "字符串"
+   ],
+   "summary": "给文章（List<List<String>>）和 n，统计所有 n-gram 的出现次数；第二问给 k 和一个目标短语，统计所有长度 1..k、以该短语开头的 gram。2025-09 有人在电面遇到 strings + n-gram 题，2026 年 TrueInterview 有一篇 Senior 面经标题就是 “K-Gram Frequency Calculator”。",
+   "drill": "注意 n-gram 不跨句子；token 用分隔符拼接，避免 ['ab','c'] 和 ['a','bc'] 撞 key；n 大于句长时没有 gram。2025 那位候选人题做对了却因为代码不够 idiomatic 被拒：练出 Map.merge / stream 的写法（Kotlin 是 windowed(n).groupingBy{}.eachCount()）。",
+   "links": [
+    {
+     "title": "本地 OA 平台 · tt4 N-gram Counter",
+     "url": "http://localhost:8770/?p=tt4",
+     "note": "按面经整理的多 part 判题版（只在本机可开）"
+    }
+   ],
+   "follow": "原帖报告的两问见 #575868（1.1 计数、1.2 以短语开头的 1..k gram）。2026 的 K-gram 那篇只能看到标题，具体追问未知；OA 里的 top-K 是练习扩展。",
+   "sources": [
+    {
+     "kind": "TrueInterview（正文未读）",
+     "date": "2026",
+     "url": "https://trueinterview.io/interviews/thumbtack-senior-software-engineer-interview-k-gram-frequency-9a46f767",
+     "title": "Senior SWE: 'K-Gram Frequency Calculator'（只看到标题）",
+     "track": "SWE Senior",
+     "stage": "未注明",
+     "id": "ti-kgram"
+    },
+    {
+     "kind": "Interview Query (via PracHub)",
+     "date": "2025-09",
+     "url": "https://prachub.com/interview-experiences/thumbtack-software-engineer-interview-a-linkedin-approach-and-a-screening-call-13670",
+     "title": "SWE screen: strings + n-gram problem; rejected for non-idiomatic Kotlin",
+     "track": "SWE",
+     "stage": "电面",
+     "id": "iq-13670"
+    },
+    {
+     "id": "575868",
+     "kind": "1p3a",
+     "date": "2019-12-05",
+     "url": "https://www.1point3acres.com/bbs/thread-575868-1-1.html",
+     "title": "Thumbtack现场表演",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "570239",
+     "kind": "1p3a",
+     "date": "2019-11-13",
+     "url": "https://www.1point3acres.com/bbs/thread-570239-1-1.html",
+     "title": "Thumbtack 上门挂",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "recent",
+   "count": 4,
+   "latest": "2026"
+  },
+  {
+   "id": "distinct-union-iterator",
+   "title": "DistinctUnionIterator：两个迭代器的去重并集",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "Iterator 设计",
+    "HashSet",
+    "hasNext 幂等"
+   ],
+   "summary": "构造函数给两个 Iterator，实现 hasNext()/next()，输出两者并集中的不重复元素（顺序不限）。例：[2,5,2,2,6,1] 和 [3,3,1,7] → [1,2,3,5,6,7]。",
+   "drill": "用 seen set + 预取下一个元素（peek）。hasNext() 必须幂等，调用多少次结果都一样（#551222）；不调 hasNext 直接 next 也要能工作；[3,3,3,3] 在第一个 3 之后 hasNext=false，next 抛异常（#563010）。#872738 就是在 corner case 上 debug 了半小时没弄好。",
+   "links": [
+    {
+     "title": "LC 284 · Peeking Iterator",
+     "url": "https://leetcode.com/problems/peeking-iterator/",
+     "note": "相关：预取 / 幂等 hasNext"
+    },
+    {
+     "title": "LC 281 · Zigzag Iterator",
+     "url": "https://leetcode.com/problems/zigzag-iterator/",
+     "note": "相关：组合两个迭代器（Premium）"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "872738",
+     "kind": "1p3a",
+     "date": "2022-03-24",
+     "url": "https://www.1point3acres.com/bbs/thread-872738-1-1.html",
+     "title": "thumbtack店面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "kind": "LeetCode Discuss",
+     "date": "2020",
+     "url": "https://leetcode.com/discuss/interview-question/515215/thumbtack-phone-distinct-union-iterator",
+     "title": "Phone: Distinct Union Iterator",
+     "track": "SWE",
+     "stage": "电面",
+     "id": "lc-515215"
+    },
+    {
+     "id": "563010",
+     "kind": "1p3a",
+     "date": "2019-10-22",
+     "url": "https://www.1point3acres.com/bbs/thread-563010-1-1.html",
+     "title": "图钉 电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "551222",
+     "kind": "1p3a",
+     "date": "2019-09-18",
+     "url": "https://www.1point3acres.com/bbs/thread-551222-1-1.html",
+     "title": "发个thumbtack的面经吧",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 4,
+   "latest": "2022-03-24"
+  },
+  {
+   "id": "trie-search",
+   "title": "Trie：前缀搜索 / top search word / 通配符",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "Trie",
+    "Top-k",
+    "通配符 DFS"
+   ],
+   "summary": "最新的一条 SWE 一手面经（2024-08）：电面是“一道跟 build trie + top search word 相关的问题”。更早的变体有：add/search，search 返回所有以该前缀开头的词；prefix 里的 '.' 匹配任意字符。",
+   "drill": "Trie 节点存 children + 词频，或者存子树里的 top-k。准备两个版本：返回全部匹配，以及按热度返回 top-k。'.' 通配用 DFS。",
+   "links": [
+    {
+     "title": "LC 208 · Implement Trie",
+     "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+     "note": "基础"
+    },
+    {
+     "title": "LC 1268 · Search Suggestions System",
+     "url": "https://leetcode.com/problems/search-suggestions-system/",
+     "note": "前缀 → top 3"
+    },
+    {
+     "title": "LC 642 · Design Search Autocomplete System",
+     "url": "https://leetcode.com/problems/design-search-autocomplete-system/",
+     "note": "最接近“top search word”（Premium）"
+    },
+    {
+     "title": "LC 211 · Add and Search Word",
+     "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+     "note": "'.' 通配（#277770）"
+    }
+   ],
+   "follow": "2024 那帖楼主只说“跟 build trie + top search word 相关”，具体题面和追问未披露。",
+   "sources": [
+    {
+     "id": "1082473",
+     "kind": "1p3a",
+     "date": "2024-08-23",
+     "url": "https://www.1point3acres.com/bbs/thread-1082473-1-1.html",
+     "title": "thumback vo",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "277770",
+     "kind": "1p3a",
+     "date": "2017-04-27",
+     "url": "https://www.1point3acres.com/bbs/thread-277770-1-1.html",
+     "title": "图钉店面和昂赛特",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "214535",
+     "kind": "1p3a",
+     "date": "2016-12-02",
+     "url": "https://www.1point3acres.com/bbs/thread-214535-1-1.html",
+     "title": "thumbtack电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "202203",
+     "kind": "1p3a",
+     "date": "2016-09-16",
+     "url": "https://www.1point3acres.com/bbs/thread-202203-1-1.html",
+     "title": "thumbtack 面试",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "208328",
+     "kind": "1p3a",
+     "date": "2016-10-30",
+     "url": "https://www.1point3acres.com/bbs/thread-208328-1-1.html",
+     "title": "回馈地里 发个以前面的Thumbtack面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "2024 帖只给了大意",
+   "evidence": "historical",
+   "count": 5,
+   "latest": "2024-08-23"
+  },
+  {
+   "id": "nearest-palindrome",
+   "title": "Nearest Palindrome（LC 564）",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "数学 / 构造",
+    "边界"
+   ],
+   "summary": "给一个数字，返回最近的回文数。follow-up：给一个回文数，生成下一个回文数（#475615）。",
+   "drill": "取前半部分的 -1 / 0 / +1 三种镜像，再加 10^n±1 两个边界候选，比较距离。例子：133→131、139→141、1999→2002、1910→1881（#215612）。",
+   "links": [
+    {
+     "title": "LC 564 · Find the Closest Palindrome",
+     "url": "https://leetcode.com/problems/find-the-closest-palindrome/",
+     "note": "原题"
+    }
+   ],
+   "follow": "原帖报告过的追问：给一个 palindrome 生成下一个（#475615）。",
+   "sources": [
+    {
+     "id": "483357",
+     "kind": "1p3a",
+     "date": "2019-02-18",
+     "url": "https://www.1point3acres.com/bbs/thread-483357-1-1.html",
+     "title": "Thumbtack New Grad OA+电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "475615",
+     "kind": "1p3a",
+     "date": "2019-01-28",
+     "url": "https://www.1point3acres.com/bbs/thread-475615-1-1.html",
+     "title": "独角兽T公司，电面出了hard。面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "305707",
+     "kind": "1p3a",
+     "date": "2017-11-21",
+     "url": "https://www.1point3acres.com/bbs/thread-305707-1-1.html",
+     "title": "图钉 电面+昂赛特面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "304688",
+     "kind": "1p3a",
+     "date": "2017-11-16",
+     "url": "https://www.1point3acres.com/bbs/thread-304688-1-1.html",
+     "title": "Thumbtack 电面面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "285933",
+     "kind": "1p3a",
+     "date": "2017-07-05",
+     "url": "https://www.1point3acres.com/bbs/thread-285933-1-1.html",
+     "title": "thumbtack 电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "215612",
+     "kind": "1p3a",
+     "date": "2016-12-10",
+     "url": "https://www.1point3acres.com/bbs/thread-215612-1-1.html",
+     "title": "Thumber电面+面试总结",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "202203",
+     "kind": "1p3a",
+     "date": "2016-09-16",
+     "url": "https://www.1point3acres.com/bbs/thread-202203-1-1.html",
+     "title": "thumbtack 面试",
+     "track": "SWE",
+     "stage": "电面"
+    }
+   ],
+   "match": "原题",
+   "evidence": "historical",
+   "count": 7,
+   "latest": "2019-02-18"
+  },
+  {
+   "id": "line-reflection",
+   "title": "Line Reflection（LC 356）",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "HashSet",
+    "几何"
+   ],
+   "summary": "给平面上一组点，判断是否存在一条平行于 y 轴的直线把点镜像对称。",
+   "drill": "set 存点，x_min + x_max 定对称轴，逐点查镜像。自己写 test case 跑。",
+   "links": [
+    {
+     "title": "LC 356 · Line Reflection",
+     "url": "https://leetcode.com/problems/line-reflection/",
+     "note": "原题（Premium）"
+    }
+   ],
+   "follow": "原帖报告过的追问：有重复点（#548921、#456152、#571564）；输入是 double 且允许误差 e（#549835、#548921、#571564）；直线不要求平行于 y 轴（#549835、#548921）。",
+   "sources": [
+    {
+     "id": "571564",
+     "kind": "1p3a",
+     "date": "2019-11-18",
+     "url": "https://www.1point3acres.com/bbs/thread-571564-1-1.html",
+     "title": "Thumbtack二面",
+     "track": "SWE Intern",
+     "stage": "电面"
+    },
+    {
+     "id": "549835",
+     "kind": "1p3a",
+     "date": "2019-09-13",
+     "url": "https://www.1point3acres.com/bbs/thread-549835-1-1.html",
+     "title": "Thumbtack new grad 电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "548921",
+     "kind": "1p3a",
+     "date": "2019-09-10",
+     "url": "https://www.1point3acres.com/bbs/thread-548921-1-1.html",
+     "title": "Thumbtack 店面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "521702",
+     "kind": "1p3a",
+     "date": "2019-05-03",
+     "url": "https://www.1point3acres.com/bbs/thread-521702-1-1.html",
+     "title": "Thumbtack",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "456152",
+     "kind": "1p3a",
+     "date": "2018-11-06",
+     "url": "https://www.1point3acres.com/bbs/thread-456152-1-1.html",
+     "title": "Thumbtack 两轮电面面筋",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "207360",
+     "kind": "1p3a",
+     "date": "2016-10-24",
+     "url": "https://www.1point3acres.com/bbs/thread-207360-1-1.html",
+     "title": "thumbtack onsite",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "原题",
+   "evidence": "historical",
+   "count": 6,
+   "latest": "2019-11-18"
+  },
+  {
+   "id": "stream-stats",
+   "title": "数据流的 mean / median（取值有界，O(1) 空间）",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "计数桶",
+    "两个堆"
+   ],
+   "summary": "实时输入整数，取值范围固定（[0,1000)），要求 O(1) 空间随时返回 mean 和 median。",
+   "drill": "开 1000 个桶计数，sum 用 long/double。偶数个时 median 取中间两个的均值。",
+   "links": [
+    {
+     "title": "LC 1093 · Statistics from a Large Sample",
+     "url": "https://leetcode.com/problems/statistics-from-a-large-sample/",
+     "note": "计数桶求统计量，最接近"
+    },
+    {
+     "title": "LC 295 · Find Median from Data Stream",
+     "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+     "note": "取值无界时的两个堆解法"
+    }
+   ],
+   "follow": "原帖报告过的追问：取值范围扩大到 int32、仍要求常数内存（#289283）；数据不固定怎么办 → 两个堆、median of medians（#208568）；getMax/getMin/getMedian O(1)（#208328）。",
+   "sources": [
+    {
+     "id": "289283",
+     "kind": "1p3a",
+     "date": "2017-08-13",
+     "url": "https://www.1point3acres.com/bbs/thread-289283-1-1.html",
+     "title": "Thumbtack 店面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "210824",
+     "kind": "1p3a",
+     "date": "2016-11-15",
+     "url": "https://www.1point3acres.com/bbs/thread-210824-1-1.html",
+     "title": "Thumbtack 的OA和店面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "210595",
+     "kind": "1p3a",
+     "date": "2016-11-14",
+     "url": "https://www.1point3acres.com/bbs/thread-210595-1-1.html",
+     "title": "Thumbtack新鲜面经",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "208568",
+     "kind": "1p3a",
+     "date": "2016-11-01",
+     "url": "https://www.1point3acres.com/bbs/thread-208568-1-1.html",
+     "title": "thumbtack 电面1",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "208328",
+     "kind": "1p3a",
+     "date": "2016-10-30",
+     "url": "https://www.1point3acres.com/bbs/thread-208328-1-1.html",
+     "title": "回馈地里 发个以前面的Thumbtack面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "205941",
+     "kind": "1p3a",
+     "date": "2016-10-14",
+     "url": "https://www.1point3acres.com/bbs/thread-205941-1-1.html",
+     "title": "Thumbtack OA 电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "202203",
+     "kind": "1p3a",
+     "date": "2016-09-16",
+     "url": "https://www.1point3acres.com/bbs/thread-202203-1-1.html",
+     "title": "thumbtack 面试",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "191095",
+     "kind": "1p3a",
+     "date": "2016-05-19",
+     "url": "https://www.1point3acres.com/bbs/thread-191095-1-1.html",
+     "title": "Thumbtack 电面面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "171863",
+     "kind": "1p3a",
+     "date": "2016-02-17",
+     "url": "https://www.1point3acres.com/bbs/thread-171863-1-1.html",
+     "title": "Thumbtack OA 电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 9,
+   "latest": "2017-08-13"
+  },
+  {
+   "id": "number-theory",
+   "title": "Amicable Numbers + Longest Collatz Sequence",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "数论",
+    "记忆化",
+    "时间优化"
+   ],
+   "summary": "两道一起出：找出 10000 以内所有亲和数对（220, 284）；找出 100 万以内 Collatz 序列最长的起点。",
+   "drill": "因子和用筛法预处理（对每个 i 把 i 加到它的倍数上），跳过 6 这种自己配自己的完全数。Collatz 用数组缓存已算过的长度，中间值超出 int 范围要用 long。",
+   "links": [
+    {
+     "title": "Project Euler 21 · Amicable numbers",
+     "url": "https://projecteuler.net/problem=21",
+     "note": "原题"
+    },
+    {
+     "title": "Project Euler 14 · Longest Collatz sequence",
+     "url": "https://projecteuler.net/problem=14",
+     "note": "原题"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "573799",
+     "kind": "1p3a",
+     "date": "2019-11-26",
+     "url": "https://www.1point3acres.com/bbs/thread-573799-1-1.html",
+     "title": "Thumbtack电面",
+     "track": "Mobile (iOS)",
+     "stage": "电面"
+    },
+    {
+     "id": "450012",
+     "kind": "1p3a",
+     "date": "2018-10-15",
+     "url": "https://www.1point3acres.com/bbs/thread-450012-1-1.html",
+     "title": "Thumbtack 电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "441521",
+     "kind": "1p3a",
+     "date": "2018-09-06",
+     "url": "https://www.1point3acres.com/bbs/thread-441521-1-1.html",
+     "title": "Thumbtack 电面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "303805",
+     "kind": "1p3a",
+     "date": "2017-11-12",
+     "url": "https://www.1point3acres.com/bbs/thread-303805-1-1.html",
+     "title": "图钉 电话面试",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "300990",
+     "kind": "1p3a",
+     "date": "2017-10-28",
+     "url": "https://www.1point3acres.com/bbs/thread-300990-1-1.html",
+     "title": "Thumbtack newgrad 电面onsite",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "285590",
+     "kind": "1p3a",
+     "date": "2017-06-30",
+     "url": "https://www.1point3acres.com/bbs/thread-285590-1-1.html",
+     "title": "Thumbtack phone interview: amicable numbers + longest collatz sequence",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "210595",
+     "kind": "1p3a",
+     "date": "2016-11-14",
+     "url": "https://www.1point3acres.com/bbs/thread-210595-1-1.html",
+     "title": "Thumbtack新鲜面经",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "208328",
+     "kind": "1p3a",
+     "date": "2016-10-30",
+     "url": "https://www.1point3acres.com/bbs/thread-208328-1-1.html",
+     "title": "回馈地里 发个以前面的Thumbtack面经",
+     "track": "SWE",
+     "stage": "电面"
+    }
+   ],
+   "match": "原题",
+   "evidence": "historical",
+   "count": 8,
+   "latest": "2019-11-26"
+  },
+  {
+   "id": "pair-sums",
+   "title": "间距大于 L 的 pair：sum 降序 / 最大 M 个",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "排序",
+    "Heap",
+    "逐步优化"
+   ],
+   "summary": "给数组和距离 L，找出所有下标相距大于 L 的 pair，输出它们的 sum（降序、去重）；再要求只输出最大的 M 个（M << n）；最后问 n 非常大时怎么避免 O(n²)。",
+   "drill": "暴力 → 最小堆维护 top-M → 带下标排序后从大往小扩展（类似 K 路合并）。每一步都要讲清复杂度（#447108 楼主把排序复杂度说错被追问）。",
+   "links": [
+    {
+     "title": "LC 373 · Find K Pairs with Smallest Sums",
+     "url": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/",
+     "note": "相关：堆扩展 pair 的思路，约束不同"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "483357",
+     "kind": "1p3a",
+     "date": "2019-02-18",
+     "url": "https://www.1point3acres.com/bbs/thread-483357-1-1.html",
+     "title": "Thumbtack New Grad OA+电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "447108",
+     "kind": "1p3a",
+     "date": "2018-10-03",
+     "url": "https://www.1point3acres.com/bbs/thread-447108-1-1.html",
+     "title": "Thumbtack电面跪经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "444121",
+     "kind": "1p3a",
+     "date": "2018-09-19",
+     "url": "https://www.1point3acres.com/bbs/thread-444121-1-1.html",
+     "title": "图钉店面，攒人品",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    }
+   ],
+   "match": "无 LeetCode 原题",
+   "evidence": "historical",
+   "count": 3,
+   "latest": "2019-02-18"
+  },
+  {
+   "id": "map-encode",
+   "title": "Ordered Map / Map ↔ Array 编解码",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "数据结构底层",
+    "LinkedHashMap / TreeMap",
+    "递归 + 环检测"
+   ],
+   "summary": "几种变体：实现保持插入顺序或字典序打印的 Map（insert / print）；keys() 返回的列表顺序要稳定；把 map 编码成数组，内容相同的 map 输出相同，再解码回来。",
+   "drill": "插入序 = HashMap + 双向链表；字典序 = TreeMap（insert O(log n)、print O(n)）。编码：key 排序后输出 pair，value 是 map 时递归。",
+   "links": [
+    {
+     "title": "LC 146 · LRU Cache",
+     "url": "https://leetcode.com/problems/lru-cache/",
+     "note": "相关：HashMap + 双向链表"
+    }
+   ],
+   "follow": "原帖报告过的追问：value 可能是嵌套的 map → 递归编码；map1、map2 互相引用时怎么避免死循环（#453029）；value 可能是 list/set/array/string（#305707）；用链表的缺点（删除开销、额外空间）（#301497）。",
+   "sources": [
+    {
+     "id": "461871",
+     "kind": "1p3a",
+     "date": "2018-11-30",
+     "url": "https://www.1point3acres.com/bbs/thread-461871-1-1.html",
+     "title": "thumbtack店面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "453029",
+     "kind": "1p3a",
+     "date": "2018-10-26",
+     "url": "https://www.1point3acres.com/bbs/thread-453029-1-1.html",
+     "title": "thumb泰克第二轮电面",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    },
+    {
+     "id": "307325",
+     "kind": "1p3a",
+     "date": "2017-11-30",
+     "url": "https://www.1point3acres.com/bbs/thread-307325-1-1.html",
+     "title": "Thumbtack店面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "303366",
+     "kind": "1p3a",
+     "date": "2017-11-09",
+     "url": "https://www.1point3acres.com/bbs/thread-303366-1-1.html",
+     "title": "Thumbtack 二面面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "301497",
+     "kind": "1p3a",
+     "date": "2017-10-31",
+     "url": "https://www.1point3acres.com/bbs/thread-301497-1-1.html",
+     "title": "图钉店面1",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "305707",
+     "kind": "1p3a",
+     "date": "2017-11-21",
+     "url": "https://www.1point3acres.com/bbs/thread-305707-1-1.html",
+     "title": "图钉 电面+昂赛特面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 6,
+   "latest": "2018-11-30"
+  },
+  {
+   "id": "grid-paths",
+   "title": "矩阵里从起点出发的所有简单路径数",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "回溯 DFS"
+   ],
+   "summary": "m×n 矩阵，起点 (a,b)，四个方向走，路径上的点不能重复，终点任意（不必走完所有点），数所有路径。2×2 从 (0,0) 出发 → 6 条。",
+   "drill": "一次回溯 DFS：每走到一个新格子 count+1，回溯时撤销 visited。面试官明确说对每个终点各 DFS 一次太慢（#859784）。",
+   "links": [
+    {
+     "title": "LC 980 · Unique Paths III",
+     "url": "https://leetcode.com/problems/unique-paths-iii/",
+     "note": "相关：网格简单路径回溯"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "859784",
+     "kind": "1p3a",
+     "date": "2022-03-03",
+     "url": "https://www.1point3acres.com/bbs/thread-859784-1-1.html",
+     "title": "Thumbtack电面",
+     "track": "SWE",
+     "stage": "电面"
+    }
+   ],
+   "match": "无 LeetCode 原题",
+   "evidence": "historical",
+   "count": 1,
+   "latest": "2022-03-03"
+  },
+  {
+   "id": "clue-game",
+   "title": "Clue game / 猜词游戏 OOD",
+   "round": "Coding",
+   "stage": "Onsite",
+   "patterns": [
+    "OOD",
+    "游戏模拟"
+   ],
+   "summary": "从几组候选（凶手 / 地点 / 武器，或 3 个 1-5 的数字）里各选一个作为答案；玩家猜，dealer 每次只告诉一个猜错的位置，直到猜中。",
+   "drill": "拆成 Dealer / Player / Game；反馈规则（报哪一个错位）自己定义并说清楚；写测试时固定随机种子。",
+   "links": [
+    {
+     "title": "LC 299 · Bulls and Cows",
+     "url": "https://leetcode.com/problems/bulls-and-cows/",
+     "note": "相关：猜测-反馈循环"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "899258",
+     "kind": "1p3a",
+     "date": "2022-05-27",
+     "url": "https://www.1point3acres.com/bbs/thread-899258-1-1.html",
+     "title": "Thumbtack VO 挂",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "795358",
+     "kind": "1p3a",
+     "date": "2021-09-07",
+     "url": "https://www.1point3acres.com/bbs/thread-795358-1-1.html",
+     "title": "图钉VO 新鲜",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "462468",
+     "kind": "1p3a",
+     "date": "2018-12-02",
+     "url": "https://www.1point3acres.com/bbs/thread-462468-1-1.html",
+     "title": "thumb泰克昂赛跪经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "441815",
+     "kind": "1p3a",
+     "date": "2018-09-07",
+     "url": "https://www.1point3acres.com/bbs/thread-441815-1-1.html",
+     "title": "图钉网前端昂赛",
+     "track": "Frontend",
+     "stage": "Onsite"
+    },
+    {
+     "id": "333319",
+     "kind": "1p3a",
+     "date": "2018-02-27",
+     "url": "https://www.1point3acres.com/bbs/thread-333319-1-1.html",
+     "title": "图钉onsite",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "301094",
+     "kind": "1p3a",
+     "date": "2017-10-29",
+     "url": "https://www.1point3acres.com/bbs/thread-301094-1-1.html",
+     "title": "Thumbtack新鲜昂赛面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 6,
+   "latest": "2022-05-27"
+  },
+  {
+   "id": "dead-links",
+   "title": "Dead links / unhealthy pages 传播",
+   "round": "Coding",
+   "stage": "Onsite",
+   "patterns": [
+    "反向图 BFS"
+   ],
+   "summary": "给每个页面是否 alive，以及页面间的链接；能链到 dead 页面的页面也算 dead，返回最终每个页面的状态（或所有 healthy 页面）。",
+   "drill": "建反向图，从所有 dead 节点多源 BFS，把能到达它们的页面全部标 dead。注意环（4→1→2…）。",
+   "links": [
+    {
+     "title": "LC 802 · Find Eventual Safe States",
+     "url": "https://leetcode.com/problems/find-eventual-safe-states/",
+     "note": "相关：能否到达坏节点"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "774649",
+     "kind": "1p3a",
+     "date": "2021-06-28",
+     "url": "https://www.1point3acres.com/bbs/thread-774649-1-1.html",
+     "title": "thumbtack 面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "570239",
+     "kind": "1p3a",
+     "date": "2019-11-13",
+     "url": "https://www.1point3acres.com/bbs/thread-570239-1-1.html",
+     "title": "Thumbtack 上门挂",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "551357",
+     "kind": "1p3a",
+     "date": "2019-09-18",
+     "url": "https://www.1point3acres.com/bbs/thread-551357-1-1.html",
+     "title": "找pro公司 安卓昂赛",
+     "track": "Mobile (Android)",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "无 LeetCode 原题",
+   "evidence": "historical",
+   "count": 3,
+   "latest": "2021-06-28"
+  },
+  {
+   "id": "topo-sort",
+   "title": "拓扑排序 / 有向图找环（任务依赖、课程安排）",
+   "round": "Coding",
+   "stage": "Onsite",
+   "patterns": [
+    "Topological sort",
+    "环检测"
+   ],
+   "summary": "题目会包装成故事（任务依赖、课程安排），需要你自己抽象成有向图找环 / 拓扑序。",
+   "drill": "Kahn 算法 + 入度；要能解释为什么是有向图、为什么找环（#174412）。",
+   "links": [
+    {
+     "title": "LC 210 · Course Schedule II",
+     "url": "https://leetcode.com/problems/course-schedule-ii/",
+     "note": "核心"
+    }
+   ],
+   "follow": "原帖报告过的追问：输出最长路径（#300990）。",
+   "sources": [
+    {
+     "id": "462763",
+     "kind": "1p3a",
+     "date": "2018-12-03",
+     "url": "https://www.1point3acres.com/bbs/thread-462763-1-1.html",
+     "title": "thumbtack 昂赛",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "462468",
+     "kind": "1p3a",
+     "date": "2018-12-02",
+     "url": "https://www.1point3acres.com/bbs/thread-462468-1-1.html",
+     "title": "thumb泰克昂赛跪经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "424994",
+     "kind": "1p3a",
+     "date": "2018-05-14",
+     "url": "https://www.1point3acres.com/bbs/thread-424994-1-1.html",
+     "title": "报个Thumbtack 的面经",
+     "track": "Mobile (iOS)",
+     "stage": "Onsite"
+    },
+    {
+     "id": "300990",
+     "kind": "1p3a",
+     "date": "2017-10-28",
+     "url": "https://www.1point3acres.com/bbs/thread-300990-1-1.html",
+     "title": "Thumbtack newgrad 电面onsite",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "277770",
+     "kind": "1p3a",
+     "date": "2017-04-27",
+     "url": "https://www.1point3acres.com/bbs/thread-277770-1-1.html",
+     "title": "图钉店面和昂赛特",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "213783",
+     "kind": "1p3a",
+     "date": "2016-11-28",
+     "url": "https://www.1point3acres.com/bbs/thread-213783-1-1.html",
+     "title": "Thumbtack onsite跪经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "174412",
+     "kind": "1p3a",
+     "date": "2016-02-27",
+     "url": "https://www.1point3acres.com/bbs/thread-174412-1-1.html",
+     "title": "Thumbtack onsite面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 7,
+   "latest": "2018-12-03"
+  },
+  {
+   "id": "min-window",
+   "title": "包含所有词的最短片段（LC 76 / 倒排索引）",
+   "round": "Coding",
+   "stage": "Onsite",
+   "patterns": [
+    "滑动窗口",
+    "倒排索引",
+    "K 路合并"
+   ],
+   "summary": "给文章和几个查询词，找包含所有词的最短片段；变体是文章已经给成“词 → 出现位置数组”的 map。",
+   "drill": "原文形式用滑动窗口；位置数组形式用 K 个指针 / 最小堆（同 LC 632）。#211286 先用 LC76 的方法，被引导到倒排索引。",
+   "links": [
+    {
+     "title": "LC 76 · Minimum Window Substring",
+     "url": "https://leetcode.com/problems/minimum-window-substring/",
+     "note": "原文形式"
+    },
+    {
+     "title": "LC 632 · Smallest Range Covering K Lists",
+     "url": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
+     "note": "位置数组形式"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "424994",
+     "kind": "1p3a",
+     "date": "2018-05-14",
+     "url": "https://www.1point3acres.com/bbs/thread-424994-1-1.html",
+     "title": "报个Thumbtack 的面经",
+     "track": "Mobile (iOS)",
+     "stage": "Onsite"
+    },
+    {
+     "id": "307728",
+     "kind": "1p3a",
+     "date": "2017-12-03",
+     "url": "https://www.1point3acres.com/bbs/thread-307728-1-1.html",
+     "title": "Thumbtack onsite 面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "305707",
+     "kind": "1p3a",
+     "date": "2017-11-21",
+     "url": "https://www.1point3acres.com/bbs/thread-305707-1-1.html",
+     "title": "图钉 电面+昂赛特面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "300990",
+     "kind": "1p3a",
+     "date": "2017-10-28",
+     "url": "https://www.1point3acres.com/bbs/thread-300990-1-1.html",
+     "title": "Thumbtack newgrad 电面onsite",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "277770",
+     "kind": "1p3a",
+     "date": "2017-04-27",
+     "url": "https://www.1point3acres.com/bbs/thread-277770-1-1.html",
+     "title": "图钉店面和昂赛特",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "211286",
+     "kind": "1p3a",
+     "date": "2016-11-18",
+     "url": "https://www.1point3acres.com/bbs/thread-211286-1-1.html",
+     "title": "Thumbtack 跪经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 6,
+   "latest": "2018-05-14"
+  },
+  {
+   "id": "nary-serialize",
+   "title": "N 叉树序列化 / 反序列化",
+   "round": "Coding",
+   "stage": "电面 / Onsite",
+   "patterns": [
+    "树",
+    "序列化"
+   ],
+   "summary": "Serialize and deserialize a tree（每个节点可以有多个孩子）。",
+   "drill": "前序 + 孩子数，或者带括号的格式；准备好 unit test。",
+   "links": [
+    {
+     "title": "LC 428 · Serialize N-ary Tree",
+     "url": "https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/",
+     "note": "原题（Premium）"
+    },
+    {
+     "title": "LC 297",
+     "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+     "note": "二叉树版（#210824 电面考的是二叉树）"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "228526",
+     "kind": "1p3a",
+     "date": "2017-02-13",
+     "url": "https://www.1point3acres.com/bbs/thread-228526-1-1.html",
+     "title": "thumbtack 电面一题",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "210824",
+     "kind": "1p3a",
+     "date": "2016-11-15",
+     "url": "https://www.1point3acres.com/bbs/thread-210824-1-1.html",
+     "title": "Thumbtack 的OA和店面",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "207360",
+     "kind": "1p3a",
+     "date": "2016-10-24",
+     "url": "https://www.1point3acres.com/bbs/thread-207360-1-1.html",
+     "title": "thumbtack onsite",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "202203",
+     "kind": "1p3a",
+     "date": "2016-09-16",
+     "url": "https://www.1point3acres.com/bbs/thread-202203-1-1.html",
+     "title": "thumbtack 面试",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "174412",
+     "kind": "1p3a",
+     "date": "2016-02-27",
+     "url": "https://www.1point3acres.com/bbs/thread-174412-1-1.html",
+     "title": "Thumbtack onsite面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "原题",
+   "evidence": "historical",
+   "count": 5,
+   "latest": "2017-02-13"
+  },
+  {
+   "id": "misc-coding",
+   "title": "其他只出现一两次的 coding 题",
+   "round": "Coding",
+   "stage": "电面 / Onsite",
+   "patterns": [
+    "杂项"
+   ],
+   "summary": "只出现过一两次的题，放在一起备查：medium BFS 路径题（#899258）；Number of Islands 变体，同一个岛必须涂同色（#307728）；ranker 合并（按 base/newPros/price 轮流取、去重，#570239）；问卷流程状态机（yes/no 分支，回到最近能选 no 的题，#575868、#462468）；按类别顺序生成不重复序列（#551222）；Reverse Polish Notation（#191095）；rate limiter（#213783）；Valid Sudoku（#135033）。",
+   "drill": "按需挑着练，主要用来扫一眼题型。",
+   "links": [
+    {
+     "title": "LC 200 · Number of Islands",
+     "url": "https://leetcode.com/problems/number-of-islands/",
+     "note": "#307728 变体的基础"
+    },
+    {
+     "title": "LC 150 · Evaluate RPN",
+     "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+     "note": "#191095 原题"
+    },
+    {
+     "title": "LC 359 · Logger Rate Limiter",
+     "url": "https://leetcode.com/problems/logger-rate-limiter/",
+     "note": "#213783 相关"
+    },
+    {
+     "title": "LC 36 · Valid Sudoku",
+     "url": "https://leetcode.com/problems/valid-sudoku/",
+     "note": "#135033 原题"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "899258",
+     "kind": "1p3a",
+     "date": "2022-05-27",
+     "url": "https://www.1point3acres.com/bbs/thread-899258-1-1.html",
+     "title": "Thumbtack VO 挂",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "307728",
+     "kind": "1p3a",
+     "date": "2017-12-03",
+     "url": "https://www.1point3acres.com/bbs/thread-307728-1-1.html",
+     "title": "Thumbtack onsite 面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "570239",
+     "kind": "1p3a",
+     "date": "2019-11-13",
+     "url": "https://www.1point3acres.com/bbs/thread-570239-1-1.html",
+     "title": "Thumbtack 上门挂",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "575868",
+     "kind": "1p3a",
+     "date": "2019-12-05",
+     "url": "https://www.1point3acres.com/bbs/thread-575868-1-1.html",
+     "title": "Thumbtack现场表演",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "462468",
+     "kind": "1p3a",
+     "date": "2018-12-02",
+     "url": "https://www.1point3acres.com/bbs/thread-462468-1-1.html",
+     "title": "thumb泰克昂赛跪经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "551222",
+     "kind": "1p3a",
+     "date": "2019-09-18",
+     "url": "https://www.1point3acres.com/bbs/thread-551222-1-1.html",
+     "title": "发个thumbtack的面经吧",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "191095",
+     "kind": "1p3a",
+     "date": "2016-05-19",
+     "url": "https://www.1point3acres.com/bbs/thread-191095-1-1.html",
+     "title": "Thumbtack 电面面经",
+     "track": "SWE",
+     "stage": "电面"
+    },
+    {
+     "id": "213783",
+     "kind": "1p3a",
+     "date": "2016-11-28",
+     "url": "https://www.1point3acres.com/bbs/thread-213783-1-1.html",
+     "title": "Thumbtack onsite跪经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "135033",
+     "kind": "1p3a",
+     "date": "2015-05-21",
+     "url": "https://www.1point3acres.com/bbs/thread-135033-1-1.html",
+     "title": "发一个start-up公司Thumbtack的面经-onsite",
+     "track": "SWE New Grad",
+     "stage": "电面"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 9,
+   "latest": "2022-05-27"
+  },
+  {
+   "id": "oa-simple-db",
+   "title": "OA · In-memory Simple Database（SET/GET/UNSET/NUMEQUALTO + 嵌套事务）",
+   "round": "OA",
+   "stage": "OA / take-home",
+   "patterns": [
+    "事务 undo log",
+    "计数 map"
+   ],
+   "summary": "经典 take-home：实现类似 Redis 的内存数据库，支持 SET/GET/UNSET/NUMEQUALTO 和嵌套的 BEGIN/ROLLBACK/COMMIT。2017 年起逐渐换成 CodeSignal 三题（见下一项）。",
+   "drill": "每个事务一个 undo log（记录 key 的旧值，包括“原来不存在”）；value→count map 让 NUMEQUALTO O(1)。你这次是直接电面，这题只当练手。",
+   "links": [
+    {
+     "title": "题面镜像（GitHub）",
+     "url": "https://github.com/khomsun2013/Thumbtack--Simple-Database",
+     "note": "第三方保存的原题面"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "210824",
+     "kind": "1p3a",
+     "date": "2016-11-15",
+     "url": "https://www.1point3acres.com/bbs/thread-210824-1-1.html",
+     "title": "Thumbtack 的OA和店面",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "202249",
+     "kind": "1p3a",
+     "date": "2016-09-17",
+     "url": "https://www.1point3acres.com/bbs/thread-202249-1-1.html",
+     "title": "Thumtack跪经",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "202172",
+     "kind": "1p3a",
+     "date": "2016-09-16",
+     "url": "https://www.1point3acres.com/bbs/thread-202172-1-1.html",
+     "title": "Thumbtack OA 数据库实现",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "205941",
+     "kind": "1p3a",
+     "date": "2016-10-14",
+     "url": "https://www.1point3acres.com/bbs/thread-205941-1-1.html",
+     "title": "Thumbtack OA 电面",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "171863",
+     "kind": "1p3a",
+     "date": "2016-02-17",
+     "url": "https://www.1point3acres.com/bbs/thread-171863-1-1.html",
+     "title": "Thumbtack OA 电面",
+     "track": "SWE New Grad",
+     "stage": "OA"
+    },
+    {
+     "id": "294979",
+     "kind": "1p3a",
+     "date": "2017-09-28",
+     "url": "https://www.1point3acres.com/bbs/thread-294979-1-1.html",
+     "title": "独角兽Thumbtack跪经",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "300990",
+     "kind": "1p3a",
+     "date": "2017-10-28",
+     "url": "https://www.1point3acres.com/bbs/thread-300990-1-1.html",
+     "title": "Thumbtack newgrad 电面onsite",
+     "track": "SWE New Grad",
+     "stage": "OA"
+    },
+    {
+     "id": "135033",
+     "kind": "1p3a",
+     "date": "2015-05-21",
+     "url": "https://www.1point3acres.com/bbs/thread-135033-1-1.html",
+     "title": "发一个start-up公司Thumbtack的面经-onsite",
+     "track": "SWE New Grad",
+     "stage": "OA"
+    },
+    {
+     "id": "303349",
+     "kind": "1p3a",
+     "date": "2017-11-09",
+     "url": "https://www.1point3acres.com/bbs/thread-303349-1-1.html",
+     "title": "Thumbtack",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "296502",
+     "kind": "1p3a",
+     "date": "2017-10-07",
+     "url": "https://www.1point3acres.com/bbs/thread-296502-1-1.html",
+     "title": "Thumbtack oa",
+     "track": "SWE",
+     "stage": "OA"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 10,
+   "latest": "2017-11-09"
+  },
+  {
+   "id": "oa-codesignal",
+   "title": "OA · CodeSignal 三题（best pros / category relevance / 工人-项目匹配）",
+   "round": "OA",
+   "stage": "OA",
+   "patterns": [
+    "排序",
+    "图 / 相关度累加",
+    "二分图最大匹配"
+   ],
+   "summary": "2017–2019 年 NG/Intern OA：① 按距离和评分选 top-k pros；② 类别相关度：每完成一个项目，返回 k 个最相关类别（相关度取最大、同分按名字排）；③ 工人匹配项目：预算 + 时间窗 + 路程约束建图，求最大匹配。",
+   "drill": "你这次是直接电面，跳过即可。",
+   "links": [],
+   "follow": "",
+   "sources": [
+    {
+     "id": "487000",
+     "kind": "1p3a",
+     "date": "2019-02-26",
+     "url": "https://www.1point3acres.com/bbs/thread-487000-1-1.html",
+     "title": "Thumbtack OA完整详细思路分享",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "483357",
+     "kind": "1p3a",
+     "date": "2019-02-18",
+     "url": "https://www.1point3acres.com/bbs/thread-483357-1-1.html",
+     "title": "Thumbtack New Grad OA+电面",
+     "track": "SWE New Grad",
+     "stage": "OA"
+    },
+    {
+     "id": "451761",
+     "kind": "1p3a",
+     "date": "2018-10-22",
+     "url": "https://www.1point3acres.com/bbs/thread-451761-1-1.html",
+     "title": "Thumbtack OA",
+     "track": "SWE New Grad",
+     "stage": "OA"
+    },
+    {
+     "id": "447836",
+     "kind": "1p3a",
+     "date": "2018-10-06",
+     "url": "https://www.1point3acres.com/bbs/thread-447836-1-1.html",
+     "title": "thumb泰克想不太起来的OA和感觉很凉的电面1",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "545605",
+     "kind": "1p3a",
+     "date": "2019-08-26",
+     "url": "https://www.1point3acres.com/bbs/thread-545605-1-1.html",
+     "title": "ThumbTack new grad 海投 OA",
+     "track": "SWE New Grad",
+     "stage": "OA"
+    },
+    {
+     "id": "464596",
+     "kind": "1p3a",
+     "date": "2018-12-10",
+     "url": "https://www.1point3acres.com/bbs/thread-464596-1-1.html",
+     "title": "Thumbtack Summer 2019 Intern OA",
+     "track": "SWE Intern",
+     "stage": "OA"
+    },
+    {
+     "id": "305008",
+     "kind": "1p3a",
+     "date": "2017-11-17",
+     "url": "https://www.1point3acres.com/bbs/thread-305008-1-1.html",
+     "title": "Thumbtack 新版OA (code fight)",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "299297",
+     "kind": "1p3a",
+     "date": "2017-10-19",
+     "url": "https://www.1point3acres.com/bbs/thread-299297-1-1.html",
+     "title": "thumbtack OA 挂经",
+     "track": "SWE",
+     "stage": "OA"
+    },
+    {
+     "id": "547109",
+     "kind": "1p3a",
+     "date": "2019-09-03",
+     "url": "https://www.1point3acres.com/bbs/thread-547109-1-1.html",
+     "title": "Thumbtack OA",
+     "track": "SWE",
+     "stage": "OA"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 9,
+   "latest": "2019-09-03"
+  },
+  {
+   "id": "ai-coding",
+   "title": "AI-assisted coding 轮（HackerRank，现成全栈代码库）",
+   "round": "AI Coding",
+   "stage": "电面 / 技术面",
+   "patterns": [
+    "读代码",
+    "修 bug",
+    "加 feature",
+    "和 AI 助手协作"
+   ],
+   "summary": "2026 年新出现的形式：60 分钟，面试官带着做，在 HackerRank IDE 里打开一个现成的全栈代码库，可能要修一个 bug、加一个 feature，可以使用 AI 编程助手。2026-09 Toronto 的候选人第二阶段就是“一场常规 coding + 一场 AI-assisted coding”。",
+   "drill": "Thumbtack 官方规定：大多数现场面试不许用 AI，只有明确设计成 AI 练习的工程面可以用，并会提前说明允许的工具。练习方向：快速读一个陌生仓库（入口、路由、数据层、测试），先复现 bug 再修，让 AI 写代码但自己逐行检查、跑测试，边做边讲清楚判断。提前问 recruiter 语言 / 框架（Reddit 帖里回答猜是 JS/Node/React 一类）。",
+   "links": [
+    {
+     "title": "HackerRank · Code Repository questions (ADE)",
+     "url": "https://support.hackerrank.com/articles/6894631608-use-ade-in-interviews",
+     "note": "这一轮用的环境：终端、文件树、可选 AI 模型"
+    },
+    {
+     "title": "Thumbtack · AI interview guidelines",
+     "url": "https://careers.thumbtack.com/ai-interview-guidelines",
+     "note": "官方：什么时候可以 / 不可以用 AI"
+    }
+   ],
+   "follow": "题目内容没人披露。",
+   "sources": [
+    {
+     "kind": "TrueInterview",
+     "date": "2026-09",
+     "url": "https://trueinterview.io/interviews/thumbtack-software-engineer-oa-and-phone-screen-interview-ai-assisted-b49751e1",
+     "title": "SWE Toronto: recruiter ×2 → HackerRank standard coding + AI-assisted coding (questions not disclosed)",
+     "track": "SWE",
+     "stage": "AI coding",
+     "id": "ti-ai"
+    },
+    {
+     "kind": "Reddit（提问帖）",
+     "date": "2026-07-19",
+     "url": "https://www.reddit.com/r/leetcode/comments/1v0cvnw/thumbtack_ai_coding_interview_what_should_i_expect/",
+     "title": "60-min interviewer-led AI coding in HackerRank IDE on an existing full-stack codebase: fix a bug + add a feature with an AI assistant",
+     "track": "SWE",
+     "stage": "AI coding",
+     "id": "reddit-ai"
+    }
+   ],
+   "match": "形式已知，题目未披露",
+   "evidence": "recent",
+   "count": 2,
+   "latest": "2026-09"
+  },
+  {
+   "id": "recent-multipart",
+   "title": "2026 电面：一道自定义多段题（题目未披露）",
+   "round": "Coding",
+   "stage": "电面",
+   "patterns": [
+    "多 part",
+    "part 1 写代码 / 后面讲思路"
+   ],
+   "summary": "2026-08/09 的三篇报告都描述了同一种电面形式：1 小时只有一道自定义题（不是 LeetCode 原题），分多个 part。part 1 要写出能跑的代码，做完有时间才进 part 2/3，后面几问讲思路即可。题目本身没人披露。",
+   "drill": "这和历史电面题（Calendar、用户分组、Spellchecker 都是一层层加需求）的风格一致：把 part 1 干净地写完跑通、自己写 test，再口述后续扩展。用本地 OA 平台的 tt1–tt4 按这个节奏计时练。",
+   "links": [],
+   "follow": "",
+   "sources": [
+    {
+     "kind": "Interview Query (via PracHub)",
+     "date": "2026-09",
+     "url": "https://prachub.com/interview-experiences/thumbtack-software-engineer-screen-with-a-three-part-coding-problem-17438",
+     "title": "SWE screen: one custom 3-part problem (question not disclosed)",
+     "track": "SWE",
+     "stage": "电面",
+     "id": "iq-17438"
+    },
+    {
+     "kind": "TrueInterview",
+     "date": "2026-09",
+     "url": "https://trueinterview.io/interviews/thumbtack-senior-software-engineer-phone-screen-interview-multi-part-2c864f06",
+     "title": "Senior SWE: 1h screen, single multi-part problem (part 1 code, part 2 verbal)",
+     "track": "SWE Senior",
+     "stage": "电面",
+     "id": "ti-multipart"
+    }
+   ],
+   "match": "题目未披露",
+   "evidence": "unknown",
+   "count": 2,
+   "latest": "2026-09"
+  },
+  {
+   "id": "sd-photo",
+   "title": "SD · 图片分享 / 上传浏览 / Instagram（含 top-k 热门图片）",
+   "round": "System Design",
+   "stage": "Onsite",
+   "patterns": [
+    "对象存储 + CDN",
+    "分页",
+    "Top-k"
+   ],
+   "summary": "设计图片网站：上传、浏览、按上传时间列出、点开看大图，用户量变大后怎么 scale；变体问“过去 24 小时最流行的 100 张图”。2024-08 的 VO 里 SD 题就是 Instagram。",
+   "drill": "预签名 URL 直传对象存储 + CDN；元数据库 + 游标分页（#307728 被问了很多分页）；点赞计数异步聚合 + 滑动窗口 top-k。#899258 的反馈是“数据库设计不好、需求没问清”。",
+   "links": [
+    {
+     "title": "Hello Interview · Instagram",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/instagram",
+     "note": "主体"
+    },
+    {
+     "title": "Hello Interview · Top-K",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k",
+     "note": "24h 最热 100 张"
+    },
+    {
+     "title": "Hello Interview · Dropbox",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox",
+     "note": "上传 / 大文件"
+    }
+   ],
+   "follow": "原帖报告过的追问：加 like 功能 + 过去 24 小时最流行的 100 张（#462763）；list 时的 pagination（#307728）。",
+   "sources": [
+    {
+     "id": "1082473",
+     "kind": "1p3a",
+     "date": "2024-08-23",
+     "url": "https://www.1point3acres.com/bbs/thread-1082473-1-1.html",
+     "title": "thumback vo",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "899258",
+     "kind": "1p3a",
+     "date": "2022-05-27",
+     "url": "https://www.1point3acres.com/bbs/thread-899258-1-1.html",
+     "title": "Thumbtack VO 挂",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "511905",
+     "kind": "1p3a",
+     "date": "2019-04-08",
+     "url": "https://www.1point3acres.com/bbs/thread-511905-1-1.html",
+     "title": "Thumbtack Onsite面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "462763",
+     "kind": "1p3a",
+     "date": "2018-12-03",
+     "url": "https://www.1point3acres.com/bbs/thread-462763-1-1.html",
+     "title": "thumbtack 昂赛",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "307728",
+     "kind": "1p3a",
+     "date": "2017-12-03",
+     "url": "https://www.1point3acres.com/bbs/thread-307728-1-1.html",
+     "title": "Thumbtack onsite 面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "211286",
+     "kind": "1p3a",
+     "date": "2016-11-18",
+     "url": "https://www.1point3acres.com/bbs/thread-211286-1-1.html",
+     "title": "Thumbtack 跪经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "208328",
+     "kind": "1p3a",
+     "date": "2016-10-30",
+     "url": "https://www.1point3acres.com/bbs/thread-208328-1-1.html",
+     "title": "回馈地里 发个以前面的Thumbtack面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 7,
+   "latest": "2024-08-23"
+  },
+  {
+   "id": "sd-feature-flag",
+   "title": "SD · Feature flag / dark launch（分布式下动态修改开关）",
+   "round": "System Design",
+   "stage": "Onsite",
+   "patterns": [
+    "配置中心",
+    "推送 vs 轮询",
+    "一致性"
+   ],
+   "summary": "用 flag 控制一段程序流程，怎么设计成能动态修改，特别是在分布式系统里；另一个版本叫 feature flag service / dark launch。至少两个人挂在这一轮。",
+   "drill": "配置存储 + 版本号；客户端 SDK 本地缓存、本地求值；推送（ZooKeeper / etcd watch、长连接）或短轮询；按用户 hash 稳定分桶做灰度；flag 读不到时的默认值和降级。",
+   "links": [
+    {
+     "title": "Hello Interview · ZooKeeper deep dive",
+     "url": "https://www.hellointerview.com/learn/system-design/deep-dives/zookeeper",
+     "note": "#899258 回帖建议的 watch 机制"
+    }
+   ],
+   "follow": "原帖报告：#899258 这一轮直接挂了；#521702 也挂在 feature flag / dark launch。",
+   "sources": [
+    {
+     "id": "899258",
+     "kind": "1p3a",
+     "date": "2022-05-27",
+     "url": "https://www.1point3acres.com/bbs/thread-899258-1-1.html",
+     "title": "Thumbtack VO 挂",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "774649",
+     "kind": "1p3a",
+     "date": "2021-06-28",
+     "url": "https://www.1point3acres.com/bbs/thread-774649-1-1.html",
+     "title": "thumbtack 面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "521702",
+     "kind": "1p3a",
+     "date": "2019-05-03",
+     "url": "https://www.1point3acres.com/bbs/thread-521702-1-1.html",
+     "title": "Thumbtack",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 3,
+   "latest": "2022-05-27"
+  },
+  {
+   "id": "sd-exactly-once",
+   "title": "SD · 保证每条消息 / 邮件只发一次（caller → queue → worker → 第三方）",
+   "round": "System Design",
+   "stage": "Onsite",
+   "patterns": [
+    "at-least-once + 幂等",
+    "去重 key",
+    "outbox"
+   ],
+   "summary": "caller 发请求，消息队列异步投递给 worker，保证至少投递一次；worker 调第三方发邮件。队列可能重复投递，要修改 worker 设计，保证同一个请求只发一封邮件。",
+   "drill": "幂等 key + 去重表（先写“发送中”再调用第三方）、第三方的幂等接口、失败重试与死信队列；说清楚真正的 exactly-once 做不到，只能 at-least-once + 幂等。",
+   "links": [
+    {
+     "title": "Hello Interview · Notification System",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system",
+     "note": "相关"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "333319",
+     "kind": "1p3a",
+     "date": "2018-02-27",
+     "url": "https://www.1point3acres.com/bbs/thread-333319-1-1.html",
+     "title": "图钉onsite",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "301094",
+     "kind": "1p3a",
+     "date": "2017-10-29",
+     "url": "https://www.1point3acres.com/bbs/thread-301094-1-1.html",
+     "title": "Thumbtack新鲜昂赛面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "202203",
+     "kind": "1p3a",
+     "date": "2016-09-16",
+     "url": "https://www.1point3acres.com/bbs/thread-202203-1-1.html",
+     "title": "thumbtack 面试",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "192173",
+     "kind": "1p3a",
+     "date": "2016-06-02",
+     "url": "https://www.1point3acres.com/bbs/thread-192173-1-1.html",
+     "title": "thumbtack onsite面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 4,
+   "latest": "2018-02-27"
+  },
+  {
+   "id": "sd-misc",
+   "title": "SD · 其他（文档上传、typeahead、news feed）",
+   "round": "System Design",
+   "stage": "Onsite",
+   "patterns": [
+    "杂项"
+   ],
+   "summary": "上传 document 的 service（#774649）；search typeahead（#511905、#202203，还要求写 Trie class）；Twitter news feed（#277770）。",
+   "drill": "按需准备。",
+   "links": [
+    {
+     "title": "Hello Interview · Dropbox",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox",
+     "note": "文档上传"
+    },
+    {
+     "title": "Hello Interview · News Feed",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed",
+     "note": "news feed"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "774649",
+     "kind": "1p3a",
+     "date": "2021-06-28",
+     "url": "https://www.1point3acres.com/bbs/thread-774649-1-1.html",
+     "title": "thumbtack 面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "511905",
+     "kind": "1p3a",
+     "date": "2019-04-08",
+     "url": "https://www.1point3acres.com/bbs/thread-511905-1-1.html",
+     "title": "Thumbtack Onsite面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "202203",
+     "kind": "1p3a",
+     "date": "2016-09-16",
+     "url": "https://www.1point3acres.com/bbs/thread-202203-1-1.html",
+     "title": "thumbtack 面试",
+     "track": "SWE",
+     "stage": "Onsite"
+    },
+    {
+     "id": "277770",
+     "kind": "1p3a",
+     "date": "2017-04-27",
+     "url": "https://www.1point3acres.com/bbs/thread-277770-1-1.html",
+     "title": "图钉店面和昂赛特",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 4,
+   "latest": "2021-06-28"
+  },
+  {
+   "id": "sd-catalog-marketplace",
+   "title": "SD · 市场匹配：lead matching / pro search / 通知（题库补充，无一手面经）",
+   "round": "System Design",
+   "stage": "Onsite",
+   "patterns": [
+    "地理索引",
+    "排序",
+    "预算"
+   ],
+   "summary": "PracHub、sysdesignprep、Dataford、Lodely 等题库把这些列为 Thumbtack SD：实时 lead matching、按距离 / 可用性 / 评分搜 pro、push/SMS/email 通知（保证送达 + 限流）、A/B 测试与 feature flag 服务。没有找到对应的一手面经。",
+   "drill": "和 Thumbtack 的业务最贴近，onsite 前可以过一遍：地理索引（geohash / quadtree）、请求 → 候选 pro → 排序 → 预算扣费。",
+   "links": [
+    {
+     "title": "Hello Interview · Yelp",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/yelp",
+     "note": "按位置搜商家"
+    },
+    {
+     "title": "Hello Interview · Uber",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber",
+     "note": "匹配"
+    },
+    {
+     "title": "Hello Interview · Notification System",
+     "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system",
+     "note": "通知"
+    },
+    {
+     "title": "Hello Interview · Proximity Search",
+     "url": "https://www.hellointerview.com/learn/system-design/deep-dives/proximity-search",
+     "note": "地理索引"
+    }
+   ],
+   "follow": "",
+   "sources": [],
+   "match": "题意按原帖",
+   "evidence": "catalog",
+   "count": 0,
+   "latest": ""
+  },
+  {
+   "id": "bq-explain",
+   "title": "BQ · 5 分钟给面试官讲一个他不懂的东西",
+   "round": "BQ",
+   "stage": "Onsite",
+   "patterns": [
+    "沟通"
+   ],
+   "summary": "onsite 的 BQ 环节会给你 5 分钟，让你向面试官解释一个他不知道的概念。",
+   "drill": "提前准备一个非技术、能画图讲清楚的主题，讲完留时间给面试官提问。",
+   "links": [],
+   "follow": "",
+   "sources": [
+    {
+     "id": "575868",
+     "kind": "1p3a",
+     "date": "2019-12-05",
+     "url": "https://www.1point3acres.com/bbs/thread-575868-1-1.html",
+     "title": "Thumbtack现场表演",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "441815",
+     "kind": "1p3a",
+     "date": "2018-09-07",
+     "url": "https://www.1point3acres.com/bbs/thread-441815-1-1.html",
+     "title": "图钉网前端昂赛",
+     "track": "Frontend",
+     "stage": "Onsite"
+    },
+    {
+     "id": "208328",
+     "kind": "1p3a",
+     "date": "2016-10-30",
+     "url": "https://www.1point3acres.com/bbs/thread-208328-1-1.html",
+     "title": "回馈地里 发个以前面的Thumbtack面经",
+     "track": "SWE",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 3,
+   "latest": "2019-12-05"
+  },
+  {
+   "id": "bq-values",
+   "title": "BQ · 核心价值观 / 项目回顾 / 和经理聊过往经历",
+   "round": "BQ",
+   "stage": "Onsite",
+   "patterns": [
+    "Culture fit",
+    "Project retrospective"
+   ],
+   "summary": "VP People 轮会逐条讲公司的核心价值观，再问你哪段经历体现了它（#192173、#182140）。官方准备指南提到 onsite 有 Technical Project Retrospective，可以提前用 Google Draw 画项目图；2026 年的 onsite 有一场“和经理聊过往经历”。",
+   "drill": "准备 3 个项目故事，每个都备好规模、你个人做的决定、出过什么问题、结果数据；同一个项目在不同轮里数字要一致。",
+   "links": [
+    {
+     "title": "Thumbtack · How to prep for your technical interview",
+     "url": "https://blog.thumbtack.com/how-to-prep-for-your-technical-interview-with-thumbtack-2a7d81db65e8",
+     "note": "官方：60 分钟 HackerRank、前 15 分钟问需求，onsite 4–5 轮"
+    }
+   ],
+   "follow": "",
+   "sources": [
+    {
+     "id": "192173",
+     "kind": "1p3a",
+     "date": "2016-06-02",
+     "url": "https://www.1point3acres.com/bbs/thread-192173-1-1.html",
+     "title": "thumbtack onsite面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "id": "182140",
+     "kind": "1p3a",
+     "date": "2016-03-27",
+     "url": "https://www.1point3acres.com/bbs/thread-182140-1-1.html",
+     "title": "Thumbtack onsite面经",
+     "track": "SWE New Grad",
+     "stage": "Onsite"
+    },
+    {
+     "kind": "TrueInterview",
+     "date": "2026-08",
+     "url": "https://trueinterview.io/interviews/thumbtack-software-engineer-phone-screen-and-onsite-interview-six-hour-120cd8fa",
+     "title": "Sr SWE: phone screen → 5-session ~6h onsite (SD, manager experience, 3 technical)",
+     "track": "SWE Senior",
+     "stage": "Onsite",
+     "id": "ti-onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "recent",
+   "count": 3,
+   "latest": "2026-08"
+  },
+  {
+   "id": "side-frontend",
+   "title": "Frontend 分支 · HTML/CSS 布局 + JS 小题",
+   "round": "Frontend",
+   "stage": "电面 / Onsite",
+   "patterns": [
+    "HTML/CSS",
+    "JS"
+   ],
+   "summary": "前端岗：从空白 HTML 手写布局（图片 + 文字卡片列表、对话框 + 半透明蒙层 + 图片居中、仿微信对话界面、9×9 数独格子）；JS 题：按 review 长度与平均长度的接近程度排序，follow-up 换成任意字段。onsite 还有 clue game 和 TodoList OOD。take-home 是写一个老虎机。",
+   "drill": "不借助模板和 inspector 从零写 flex/grid 布局；图片等比缩放（object-fit / max-width）。",
+   "links": [],
+   "follow": "",
+   "sources": [
+    {
+     "id": "441815",
+     "kind": "1p3a",
+     "date": "2018-09-07",
+     "url": "https://www.1point3acres.com/bbs/thread-441815-1-1.html",
+     "title": "图钉网前端昂赛",
+     "track": "Frontend",
+     "stage": "Onsite"
+    },
+    {
+     "id": "438040",
+     "kind": "1p3a",
+     "date": "2018-08-13",
+     "url": "https://www.1point3acres.com/bbs/thread-438040-1-1.html",
+     "title": "图钉网前端电面",
+     "track": "Frontend",
+     "stage": "电面"
+    },
+    {
+     "id": "193715",
+     "kind": "1p3a",
+     "date": "2016-06-21",
+     "url": "https://www.1point3acres.com/bbs/thread-193715-1-1.html",
+     "title": "Thumbtack front end 电面 跪经",
+     "track": "Frontend",
+     "stage": "电面"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 3,
+   "latest": "2018-09-07"
+  },
+  {
+   "id": "side-mobile",
+   "title": "Mobile 分支 · iOS / Android",
+   "round": "Mobile",
+   "stage": "OA / Onsite",
+   "patterns": [
+    "UI",
+    "客户端架构"
+   ],
+   "summary": "iOS OA：两周内写一个带作弊模式的扫雷（#180385）。Android onsite：基于他们的代码库写横向滚动的图片列表 UI，设计首页的数据获取 / 多种 view type / 点击由后端控制（#551357）。iOS onsite：拓扑排序、包含字典所有词的最短子串、修改 Thumbtack 的一个 UI 功能（#424994）。iOS 电面考的是亲和数 + Collatz（#573799，已计入数论题）。",
+   "drill": "只在面 Mobile 岗时需要。",
+   "links": [],
+   "follow": "",
+   "sources": [
+    {
+     "id": "180385",
+     "kind": "1p3a",
+     "date": "2016-03-20",
+     "url": "https://www.1point3acres.com/bbs/thread-180385-1-1.html",
+     "title": "Thumbtack OA 跪经",
+     "track": "Mobile (iOS)",
+     "stage": "OA"
+    },
+    {
+     "id": "551357",
+     "kind": "1p3a",
+     "date": "2019-09-18",
+     "url": "https://www.1point3acres.com/bbs/thread-551357-1-1.html",
+     "title": "找pro公司 安卓昂赛",
+     "track": "Mobile (Android)",
+     "stage": "Onsite"
+    },
+    {
+     "id": "424994",
+     "kind": "1p3a",
+     "date": "2018-05-14",
+     "url": "https://www.1point3acres.com/bbs/thread-424994-1-1.html",
+     "title": "报个Thumbtack 的面经",
+     "track": "Mobile (iOS)",
+     "stage": "Onsite"
+    }
+   ],
+   "match": "题意按原帖",
+   "evidence": "historical",
+   "count": 3,
+   "latest": "2019-09-18"
+  }
+ ],
+ "sources": [
+  {
+   "kind": "Interview Query (via PracHub)",
+   "date": "2026-09",
+   "url": "https://prachub.com/interview-experiences/thumbtack-software-engineer-screen-with-a-three-part-coding-problem-17438",
+   "title": "SWE screen: one custom 3-part problem (question not disclosed)",
+   "track": "SWE",
+   "stage": "电面",
+   "id": "iq-17438",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "recent-multipart"
+   ]
+  },
+  {
+   "kind": "TrueInterview",
+   "date": "2026-09",
+   "url": "https://trueinterview.io/interviews/thumbtack-software-engineer-oa-and-phone-screen-interview-ai-assisted-b49751e1",
+   "title": "SWE Toronto: recruiter ×2 → HackerRank standard coding + AI-assisted coding (questions not disclosed)",
+   "track": "SWE",
+   "stage": "AI coding",
+   "id": "ti-ai",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "ai-coding"
+   ]
+  },
+  {
+   "kind": "TrueInterview",
+   "date": "2026-09",
+   "url": "https://trueinterview.io/interviews/thumbtack-senior-software-engineer-phone-screen-interview-multi-part-2c864f06",
+   "title": "Senior SWE: 1h screen, single multi-part problem (part 1 code, part 2 verbal)",
+   "track": "SWE Senior",
+   "stage": "电面",
+   "id": "ti-multipart",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "recent-multipart"
+   ]
+  },
+  {
+   "kind": "TrueInterview",
+   "date": "2026-08",
+   "url": "https://trueinterview.io/interviews/thumbtack-software-engineer-phone-screen-and-onsite-interview-six-hour-120cd8fa",
+   "title": "Sr SWE: phone screen → 5-session ~6h onsite (SD, manager experience, 3 technical)",
+   "track": "SWE Senior",
+   "stage": "Onsite",
+   "id": "ti-onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "bq-values"
+   ]
+  },
+  {
+   "kind": "Reddit（提问帖）",
+   "date": "2026-07-19",
+   "url": "https://www.reddit.com/r/leetcode/comments/1v0cvnw/thumbtack_ai_coding_interview_what_should_i_expect/",
+   "title": "60-min interviewer-led AI coding in HackerRank IDE on an existing full-stack codebase: fix a bug + add a feature with an AI assistant",
+   "track": "SWE",
+   "stage": "AI coding",
+   "id": "reddit-ai",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "ai-coding"
+   ]
+  },
+  {
+   "kind": "TrueInterview（正文未读）",
+   "date": "2026",
+   "url": "https://trueinterview.io/interviews/thumbtack-senior-software-engineer-interview-k-gram-frequency-9a46f767",
+   "title": "Senior SWE: 'K-Gram Frequency Calculator'（只看到标题）",
+   "track": "SWE Senior",
+   "stage": "未注明",
+   "id": "ti-kgram",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "ngram"
+   ]
+  },
+  {
+   "kind": "Interview Query (via PracHub)",
+   "date": "2025-09",
+   "url": "https://prachub.com/interview-experiences/thumbtack-software-engineer-interview-a-linkedin-approach-and-a-screening-call-13670",
+   "title": "SWE screen: strings + n-gram problem; rejected for non-idiomatic Kotlin",
+   "track": "SWE",
+   "stage": "电面",
+   "id": "iq-13670",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "ngram"
+   ]
+  },
+  {
+   "id": "1082473",
+   "kind": "1p3a",
+   "date": "2024-08-23",
+   "url": "https://www.1point3acres.com/bbs/thread-1082473-1-1.html",
+   "title": "thumback vo",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "trie-search",
+    "sd-photo"
+   ]
+  },
+  {
+   "id": "899258",
+   "kind": "1p3a",
+   "date": "2022-05-27",
+   "url": "https://www.1point3acres.com/bbs/thread-899258-1-1.html",
+   "title": "Thumbtack VO 挂",
+   "track": "SWE New Grad",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "clue-game",
+    "misc-coding",
+    "sd-photo",
+    "sd-feature-flag"
+   ]
+  },
+  {
+   "id": "872738",
+   "kind": "1p3a",
+   "date": "2022-03-24",
+   "url": "https://www.1point3acres.com/bbs/thread-872738-1-1.html",
+   "title": "thumbtack店面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "distinct-union-iterator"
+   ]
+  },
+  {
+   "id": "859784",
+   "kind": "1p3a",
+   "date": "2022-03-03",
+   "url": "https://www.1point3acres.com/bbs/thread-859784-1-1.html",
+   "title": "Thumbtack电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "grid-paths"
+   ]
+  },
+  {
+   "id": "795358",
+   "kind": "1p3a",
+   "date": "2021-09-07",
+   "url": "https://www.1point3acres.com/bbs/thread-795358-1-1.html",
+   "title": "图钉VO 新鲜",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "clue-game"
+   ]
+  },
+  {
+   "id": "774649",
+   "kind": "1p3a",
+   "date": "2021-06-28",
+   "url": "https://www.1point3acres.com/bbs/thread-774649-1-1.html",
+   "title": "thumbtack 面经",
+   "track": "SWE New Grad",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "dead-links",
+    "sd-feature-flag",
+    "sd-misc"
+   ]
+  },
+  {
+   "id": "767600",
+   "kind": "1p3a",
+   "date": "2021-06-05",
+   "url": "https://www.1point3acres.com/bbs/thread-767600-1-1.html",
+   "title": "Thumbtack电面挂经",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "kind": "LeetCode Discuss",
+   "date": "2021-04-11",
+   "url": "https://leetcode.com/discuss/interview-question/1153866/thumbtack-phone-screen",
+   "title": "Phone screen: Pro calendar availability (add/get/delete/isSlotFree)",
+   "track": "SWE",
+   "stage": "电面",
+   "id": "lc-1153866",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "737042",
+   "kind": "1p3a",
+   "date": "2021-03-24",
+   "url": "https://www.1point3acres.com/bbs/thread-737042-1-1.html",
+   "title": "Thumbtack店面挂",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler"
+   ]
+  },
+  {
+   "id": "713108",
+   "kind": "1p3a",
+   "date": "2021-02-04",
+   "url": "https://www.1point3acres.com/bbs/thread-713108-1-1.html",
+   "title": "Thumbtack intern OA 截图",
+   "track": "SWE Intern",
+   "stage": "—",
+   "inScope": false,
+   "note": "Intern OA（题目为截图）",
+   "topics": []
+  },
+  {
+   "kind": "LeetCode Discuss",
+   "date": "2021",
+   "url": "https://leetcode.com/discuss/post/1442560/thumbtack-interview-question-segment-tree",
+   "title": "Calendar: pros block busy times; add returns id, events may overlap",
+   "track": "SWE",
+   "stage": "未注明",
+   "id": "lc-1442560",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "676196",
+   "kind": "1p3a",
+   "date": "2020-10-07",
+   "url": "https://www.1point3acres.com/bbs/thread-676196-1-1.html",
+   "title": "Thumbtack Data Engineer 面经",
+   "track": "Data Engineer",
+   "stage": "—",
+   "inScope": false,
+   "note": "",
+   "topics": []
+  },
+  {
+   "kind": "LeetCode Discuss",
+   "date": "2020",
+   "url": "https://leetcode.com/discuss/interview-question/515215/thumbtack-phone-distinct-union-iterator",
+   "title": "Phone: Distinct Union Iterator",
+   "track": "SWE",
+   "stage": "电面",
+   "id": "lc-515215",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "distinct-union-iterator"
+   ]
+  },
+  {
+   "id": "575868",
+   "kind": "1p3a",
+   "date": "2019-12-05",
+   "url": "https://www.1point3acres.com/bbs/thread-575868-1-1.html",
+   "title": "Thumbtack现场表演",
+   "track": "SWE New Grad",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups",
+    "ngram",
+    "misc-coding",
+    "bq-explain"
+   ]
+  },
+  {
+   "id": "573799",
+   "kind": "1p3a",
+   "date": "2019-11-26",
+   "url": "https://www.1point3acres.com/bbs/thread-573799-1-1.html",
+   "title": "Thumbtack电面",
+   "track": "Mobile (iOS)",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "number-theory"
+   ]
+  },
+  {
+   "id": "571564",
+   "kind": "1p3a",
+   "date": "2019-11-18",
+   "url": "https://www.1point3acres.com/bbs/thread-571564-1-1.html",
+   "title": "Thumbtack二面",
+   "track": "SWE Intern",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "line-reflection"
+   ]
+  },
+  {
+   "id": "570798",
+   "kind": "1p3a",
+   "date": "2019-11-15",
+   "url": "https://www.1point3acres.com/bbs/thread-570798-1-1.html",
+   "title": "Thumbtack 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "570239",
+   "kind": "1p3a",
+   "date": "2019-11-13",
+   "url": "https://www.1point3acres.com/bbs/thread-570239-1-1.html",
+   "title": "Thumbtack 上门挂",
+   "track": "SWE New Grad",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "ngram",
+    "dead-links",
+    "misc-coding"
+   ]
+  },
+  {
+   "id": "569517",
+   "kind": "1p3a",
+   "date": "2019-11-11",
+   "url": "https://www.1point3acres.com/bbs/thread-569517-1-1.html",
+   "title": "Thumbtack新鲜面经",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "565341",
+   "kind": "1p3a",
+   "date": "2019-10-29",
+   "url": "https://www.1point3acres.com/bbs/thread-565341-1-1.html",
+   "title": "thumbtack new grad电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "563010",
+   "kind": "1p3a",
+   "date": "2019-10-22",
+   "url": "https://www.1point3acres.com/bbs/thread-563010-1-1.html",
+   "title": "图钉 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "distinct-union-iterator"
+   ]
+  },
+  {
+   "id": "557892",
+   "kind": "1p3a",
+   "date": "2019-10-08",
+   "url": "https://www.1point3acres.com/bbs/thread-557892-1-1.html",
+   "title": "Thumbtack 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups"
+   ]
+  },
+  {
+   "id": "551357",
+   "kind": "1p3a",
+   "date": "2019-09-18",
+   "url": "https://www.1point3acres.com/bbs/thread-551357-1-1.html",
+   "title": "找pro公司 安卓昂赛",
+   "track": "Mobile (Android)",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "dead-links",
+    "side-mobile"
+   ]
+  },
+  {
+   "id": "551222",
+   "kind": "1p3a",
+   "date": "2019-09-18",
+   "url": "https://www.1point3acres.com/bbs/thread-551222-1-1.html",
+   "title": "发个thumbtack的面经吧",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar",
+    "todo-scheduler",
+    "distinct-union-iterator",
+    "misc-coding"
+   ]
+  },
+  {
+   "id": "549835",
+   "kind": "1p3a",
+   "date": "2019-09-13",
+   "url": "https://www.1point3acres.com/bbs/thread-549835-1-1.html",
+   "title": "Thumbtack new grad 电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "line-reflection"
+   ]
+  },
+  {
+   "id": "549640",
+   "kind": "1p3a",
+   "date": "2019-09-12",
+   "url": "https://www.1point3acres.com/bbs/thread-549640-1-1.html",
+   "title": "[hide=180]Thumbtack 跪经[/hide]",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "548921",
+   "kind": "1p3a",
+   "date": "2019-09-10",
+   "url": "https://www.1point3acres.com/bbs/thread-548921-1-1.html",
+   "title": "Thumbtack 店面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "line-reflection"
+   ]
+  },
+  {
+   "id": "547109",
+   "kind": "1p3a",
+   "date": "2019-09-03",
+   "url": "https://www.1point3acres.com/bbs/thread-547109-1-1.html",
+   "title": "Thumbtack OA",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "545605",
+   "kind": "1p3a",
+   "date": "2019-08-26",
+   "url": "https://www.1point3acres.com/bbs/thread-545605-1-1.html",
+   "title": "ThumbTack new grad 海投 OA",
+   "track": "SWE New Grad",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "545219",
+   "kind": "1p3a",
+   "date": "2019-08-25",
+   "url": "https://www.1point3acres.com/bbs/thread-545219-1-1.html",
+   "title": "Thumbtack 电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "521702",
+   "kind": "1p3a",
+   "date": "2019-05-03",
+   "url": "https://www.1point3acres.com/bbs/thread-521702-1-1.html",
+   "title": "Thumbtack",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "line-reflection",
+    "sd-feature-flag"
+   ]
+  },
+  {
+   "id": "515956",
+   "kind": "1p3a",
+   "date": "2019-04-16",
+   "url": "https://www.1point3acres.com/bbs/thread-515956-1-1.html",
+   "title": "Thumbtack 电话面试",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups"
+   ]
+  },
+  {
+   "id": "513269",
+   "kind": "1p3a",
+   "date": "2019-04-10",
+   "url": "https://www.1point3acres.com/bbs/thread-513269-1-1.html",
+   "title": "Thumbtack电面面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "511907",
+   "kind": "1p3a",
+   "date": "2019-04-08",
+   "url": "https://www.1point3acres.com/bbs/thread-511907-1-1.html",
+   "title": "Thumbtack 电面面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "511905",
+   "kind": "1p3a",
+   "date": "2019-04-08",
+   "url": "https://www.1point3acres.com/bbs/thread-511905-1-1.html",
+   "title": "Thumbtack Onsite面经",
+   "track": "SWE New Grad",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "tfidf",
+    "sd-photo",
+    "sd-misc"
+   ]
+  },
+  {
+   "id": "489309",
+   "kind": "1p3a",
+   "date": "2019-03-01",
+   "url": "https://www.1point3acres.com/bbs/thread-489309-1-1.html",
+   "title": "Thumbtack new grad招满取消电面",
+   "track": "SWE New Grad",
+   "stage": "—",
+   "inScope": false,
+   "note": "通知：NG 招满取消电面",
+   "topics": []
+  },
+  {
+   "id": "487000",
+   "kind": "1p3a",
+   "date": "2019-02-26",
+   "url": "https://www.1point3acres.com/bbs/thread-487000-1-1.html",
+   "title": "Thumbtack OA完整详细思路分享",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "483357",
+   "kind": "1p3a",
+   "date": "2019-02-18",
+   "url": "https://www.1point3acres.com/bbs/thread-483357-1-1.html",
+   "title": "Thumbtack New Grad OA+电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "nearest-palindrome",
+    "pair-sums",
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "479438",
+   "kind": "1p3a",
+   "date": "2019-02-08",
+   "url": "https://www.1point3acres.com/bbs/thread-479438-1-1.html",
+   "title": "Thumbtack",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "475615",
+   "kind": "1p3a",
+   "date": "2019-01-28",
+   "url": "https://www.1point3acres.com/bbs/thread-475615-1-1.html",
+   "title": "独角兽T公司，电面出了hard。面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "nearest-palindrome"
+   ]
+  },
+  {
+   "id": "470206",
+   "kind": "1p3a",
+   "date": "2019-01-09",
+   "url": "https://www.1point3acres.com/bbs/thread-470206-1-1.html",
+   "title": "求Thumbtack intern面经！",
+   "track": "SWE Intern",
+   "stage": "—",
+   "inScope": false,
+   "note": "求面经",
+   "topics": []
+  },
+  {
+   "id": "466629",
+   "kind": "1p3a",
+   "date": "2018-12-19",
+   "url": "https://www.1point3acres.com/bbs/thread-466629-1-1.html",
+   "title": "Thumbtack OA",
+   "track": "SWE",
+   "stage": "—",
+   "inScope": false,
+   "note": "OA（仅附件）",
+   "topics": []
+  },
+  {
+   "id": "464596",
+   "kind": "1p3a",
+   "date": "2018-12-10",
+   "url": "https://www.1point3acres.com/bbs/thread-464596-1-1.html",
+   "title": "Thumbtack Summer 2019 Intern OA",
+   "track": "SWE Intern",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "464287",
+   "kind": "1p3a",
+   "date": "2018-12-09",
+   "url": "https://www.1point3acres.com/bbs/thread-464287-1-1.html",
+   "title": "Thumbtack OA + 电面 + 昂赛 Onsite",
+   "track": "SWE",
+   "stage": "—",
+   "inScope": false,
+   "note": "仅流程（NDA）",
+   "topics": []
+  },
+  {
+   "id": "463206",
+   "kind": "1p3a",
+   "date": "2018-12-05",
+   "url": "https://www.1point3acres.com/bbs/thread-463206-1-1.html",
+   "title": "有关thumbtack店面的问题",
+   "track": "SWE Intern",
+   "stage": "—",
+   "inScope": false,
+   "note": "求问",
+   "topics": []
+  },
+  {
+   "id": "462763",
+   "kind": "1p3a",
+   "date": "2018-12-03",
+   "url": "https://www.1point3acres.com/bbs/thread-462763-1-1.html",
+   "title": "thumbtack 昂赛",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "tfidf",
+    "topo-sort",
+    "sd-photo"
+   ]
+  },
+  {
+   "id": "462468",
+   "kind": "1p3a",
+   "date": "2018-12-02",
+   "url": "https://www.1point3acres.com/bbs/thread-462468-1-1.html",
+   "title": "thumb泰克昂赛跪经",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar",
+    "clue-game",
+    "topo-sort",
+    "misc-coding"
+   ]
+  },
+  {
+   "id": "461871",
+   "kind": "1p3a",
+   "date": "2018-11-30",
+   "url": "https://www.1point3acres.com/bbs/thread-461871-1-1.html",
+   "title": "thumbtack店面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "map-encode"
+   ]
+  },
+  {
+   "id": "460981",
+   "kind": "1p3a",
+   "date": "2018-11-27",
+   "url": "https://www.1point3acres.com/bbs/thread-460981-1-1.html",
+   "title": "Thumbtack电面面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "459684",
+   "kind": "1p3a",
+   "date": "2018-11-20",
+   "url": "https://www.1point3acres.com/bbs/thread-459684-1-1.html",
+   "title": "thumbtack 电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups"
+   ]
+  },
+  {
+   "id": "456741",
+   "kind": "1p3a",
+   "date": "2018-11-08",
+   "url": "https://www.1point3acres.com/bbs/thread-456741-1-1.html",
+   "title": "Thumbtack电面面经",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups"
+   ]
+  },
+  {
+   "id": "456152",
+   "kind": "1p3a",
+   "date": "2018-11-06",
+   "url": "https://www.1point3acres.com/bbs/thread-456152-1-1.html",
+   "title": "Thumbtack 两轮电面面筋",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar",
+    "line-reflection"
+   ]
+  },
+  {
+   "id": "454709",
+   "kind": "1p3a",
+   "date": "2018-11-01",
+   "url": "https://www.1point3acres.com/bbs/thread-454709-1-1.html",
+   "title": "Thumbtack new grad 店面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "453029",
+   "kind": "1p3a",
+   "date": "2018-10-26",
+   "url": "https://www.1point3acres.com/bbs/thread-453029-1-1.html",
+   "title": "thumb泰克第二轮电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "map-encode"
+   ]
+  },
+  {
+   "id": "452585",
+   "kind": "1p3a",
+   "date": "2018-10-25",
+   "url": "https://www.1point3acres.com/bbs/thread-452585-1-1.html",
+   "title": "thumbtack电面跪经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "451761",
+   "kind": "1p3a",
+   "date": "2018-10-22",
+   "url": "https://www.1point3acres.com/bbs/thread-451761-1-1.html",
+   "title": "Thumbtack OA",
+   "track": "SWE New Grad",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "450012",
+   "kind": "1p3a",
+   "date": "2018-10-15",
+   "url": "https://www.1point3acres.com/bbs/thread-450012-1-1.html",
+   "title": "Thumbtack 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "number-theory"
+   ]
+  },
+  {
+   "id": "448026",
+   "kind": "1p3a",
+   "date": "2018-10-07",
+   "url": "https://www.1point3acres.com/bbs/thread-448026-1-1.html",
+   "title": "Thumbtack 电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups"
+   ]
+  },
+  {
+   "id": "447836",
+   "kind": "1p3a",
+   "date": "2018-10-06",
+   "url": "https://www.1point3acres.com/bbs/thread-447836-1-1.html",
+   "title": "thumb泰克想不太起来的OA和感觉很凉的电面1",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "447108",
+   "kind": "1p3a",
+   "date": "2018-10-03",
+   "url": "https://www.1point3acres.com/bbs/thread-447108-1-1.html",
+   "title": "Thumbtack电面跪经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "pair-sums"
+   ]
+  },
+  {
+   "id": "446027",
+   "kind": "1p3a",
+   "date": "2018-09-28",
+   "url": "https://www.1point3acres.com/bbs/thread-446027-1-1.html",
+   "title": "图钉公司hr面",
+   "track": "SWE",
+   "stage": "—",
+   "inScope": false,
+   "note": "HR 面（无技术题）",
+   "topics": []
+  },
+  {
+   "id": "445339",
+   "kind": "1p3a",
+   "date": "2018-09-25",
+   "url": "https://www.1point3acres.com/bbs/thread-445339-1-1.html",
+   "title": "Thumbtack 图钉 Phone+Onsite+面经solution大回馈",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar",
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "445341",
+   "kind": "1p3a",
+   "date": "2018-09-25",
+   "url": "https://www.1point3acres.com/bbs/thread-445341-1-1.html",
+   "title": "Thumbtack HR面",
+   "track": "SWE",
+   "stage": "—",
+   "inScope": false,
+   "note": "HR 面（无技术题）",
+   "topics": []
+  },
+  {
+   "id": "444121",
+   "kind": "1p3a",
+   "date": "2018-09-19",
+   "url": "https://www.1point3acres.com/bbs/thread-444121-1-1.html",
+   "title": "图钉店面，攒人品",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "pair-sums"
+   ]
+  },
+  {
+   "id": "441815",
+   "kind": "1p3a",
+   "date": "2018-09-07",
+   "url": "https://www.1point3acres.com/bbs/thread-441815-1-1.html",
+   "title": "图钉网前端昂赛",
+   "track": "Frontend",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "clue-game",
+    "bq-explain",
+    "side-frontend"
+   ]
+  },
+  {
+   "id": "441521",
+   "kind": "1p3a",
+   "date": "2018-09-06",
+   "url": "https://www.1point3acres.com/bbs/thread-441521-1-1.html",
+   "title": "Thumbtack 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "number-theory"
+   ]
+  },
+  {
+   "id": "438312",
+   "kind": "1p3a",
+   "date": "2018-08-15",
+   "url": "https://www.1point3acres.com/bbs/thread-438312-1-1.html",
+   "title": "Thumbtack新鲜面经及面经总结",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "438040",
+   "kind": "1p3a",
+   "date": "2018-08-13",
+   "url": "https://www.1point3acres.com/bbs/thread-438040-1-1.html",
+   "title": "图钉网前端电面",
+   "track": "Frontend",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "side-frontend"
+   ]
+  },
+  {
+   "id": "438025",
+   "kind": "1p3a",
+   "date": "2018-08-13",
+   "url": "https://www.1point3acres.com/bbs/thread-438025-1-1.html",
+   "title": "Thumbtack 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "424994",
+   "kind": "1p3a",
+   "date": "2018-05-14",
+   "url": "https://www.1point3acres.com/bbs/thread-424994-1-1.html",
+   "title": "报个Thumbtack 的面经",
+   "track": "Mobile (iOS)",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "topo-sort",
+    "min-window",
+    "side-mobile"
+   ]
+  },
+  {
+   "id": "333319",
+   "kind": "1p3a",
+   "date": "2018-02-27",
+   "url": "https://www.1point3acres.com/bbs/thread-333319-1-1.html",
+   "title": "图钉onsite",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups",
+    "todo-scheduler",
+    "clue-game",
+    "sd-exactly-once"
+   ]
+  },
+  {
+   "id": "310092",
+   "kind": "1p3a",
+   "date": "2017-12-15",
+   "url": "https://www.1point3acres.com/bbs/thread-310092-1-1.html",
+   "title": "图钉电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "307728",
+   "kind": "1p3a",
+   "date": "2017-12-03",
+   "url": "https://www.1point3acres.com/bbs/thread-307728-1-1.html",
+   "title": "Thumbtack onsite 面经",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups",
+    "min-window",
+    "misc-coding",
+    "sd-photo"
+   ]
+  },
+  {
+   "id": "307325",
+   "kind": "1p3a",
+   "date": "2017-11-30",
+   "url": "https://www.1point3acres.com/bbs/thread-307325-1-1.html",
+   "title": "Thumbtack店面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "map-encode"
+   ]
+  },
+  {
+   "id": "305707",
+   "kind": "1p3a",
+   "date": "2017-11-21",
+   "url": "https://www.1point3acres.com/bbs/thread-305707-1-1.html",
+   "title": "图钉 电面+昂赛特面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck",
+    "nearest-palindrome",
+    "map-encode",
+    "min-window"
+   ]
+  },
+  {
+   "id": "305008",
+   "kind": "1p3a",
+   "date": "2017-11-17",
+   "url": "https://www.1point3acres.com/bbs/thread-305008-1-1.html",
+   "title": "Thumbtack 新版OA (code fight)",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "304940",
+   "kind": "1p3a",
+   "date": "2017-11-17",
+   "url": "https://www.1point3acres.com/bbs/thread-304940-1-1.html",
+   "title": "Thumbtack 店面面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "304688",
+   "kind": "1p3a",
+   "date": "2017-11-16",
+   "url": "https://www.1point3acres.com/bbs/thread-304688-1-1.html",
+   "title": "Thumbtack 电面面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "nearest-palindrome"
+   ]
+  },
+  {
+   "id": "303805",
+   "kind": "1p3a",
+   "date": "2017-11-12",
+   "url": "https://www.1point3acres.com/bbs/thread-303805-1-1.html",
+   "title": "图钉 电话面试",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "number-theory"
+   ]
+  },
+  {
+   "id": "303656",
+   "kind": "1p3a",
+   "date": "2017-11-11",
+   "url": "https://www.1point3acres.com/bbs/thread-303656-1-1.html",
+   "title": "thumbtack 挂经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "303366",
+   "kind": "1p3a",
+   "date": "2017-11-09",
+   "url": "https://www.1point3acres.com/bbs/thread-303366-1-1.html",
+   "title": "Thumbtack 二面面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "map-encode"
+   ]
+  },
+  {
+   "id": "303349",
+   "kind": "1p3a",
+   "date": "2017-11-09",
+   "url": "https://www.1point3acres.com/bbs/thread-303349-1-1.html",
+   "title": "Thumbtack",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "302726",
+   "kind": "1p3a",
+   "date": "2017-11-06",
+   "url": "https://www.1point3acres.com/bbs/thread-302726-1-1.html",
+   "title": "Thumbtack面试求助",
+   "track": "Mobile (Android)",
+   "stage": "—",
+   "inScope": false,
+   "note": "求问 Android 电面",
+   "topics": []
+  },
+  {
+   "id": "301497",
+   "kind": "1p3a",
+   "date": "2017-10-31",
+   "url": "https://www.1point3acres.com/bbs/thread-301497-1-1.html",
+   "title": "图钉店面1",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "map-encode"
+   ]
+  },
+  {
+   "id": "301094",
+   "kind": "1p3a",
+   "date": "2017-10-29",
+   "url": "https://www.1point3acres.com/bbs/thread-301094-1-1.html",
+   "title": "Thumbtack新鲜昂赛面经",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "tfidf",
+    "clue-game",
+    "sd-exactly-once"
+   ]
+  },
+  {
+   "id": "300990",
+   "kind": "1p3a",
+   "date": "2017-10-28",
+   "url": "https://www.1point3acres.com/bbs/thread-300990-1-1.html",
+   "title": "Thumbtack newgrad 电面onsite",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck",
+    "tfidf",
+    "number-theory",
+    "topo-sort",
+    "min-window",
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "300306",
+   "kind": "1p3a",
+   "date": "2017-10-25",
+   "url": "https://www.1point3acres.com/bbs/thread-300306-1-1.html",
+   "title": "能否创建一个Thumbtack的面经选项",
+   "track": "SWE",
+   "stage": "—",
+   "inScope": false,
+   "note": "版务",
+   "topics": []
+  },
+  {
+   "id": "299297",
+   "kind": "1p3a",
+   "date": "2017-10-19",
+   "url": "https://www.1point3acres.com/bbs/thread-299297-1-1.html",
+   "title": "thumbtack OA 挂经",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-codesignal"
+   ]
+  },
+  {
+   "id": "297075",
+   "kind": "1p3a",
+   "date": "2017-10-09",
+   "url": "https://www.1point3acres.com/bbs/thread-297075-1-1.html",
+   "title": "Thumbtack电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups"
+   ]
+  },
+  {
+   "id": "296502",
+   "kind": "1p3a",
+   "date": "2017-10-07",
+   "url": "https://www.1point3acres.com/bbs/thread-296502-1-1.html",
+   "title": "Thumbtack oa",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "294979",
+   "kind": "1p3a",
+   "date": "2017-09-28",
+   "url": "https://www.1point3acres.com/bbs/thread-294979-1-1.html",
+   "title": "独角兽Thumbtack跪经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups",
+    "spellcheck",
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "292607",
+   "kind": "1p3a",
+   "date": "2017-09-13",
+   "url": "https://www.1point3acres.com/bbs/thread-292607-1-1.html",
+   "title": "Thumbtack 电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "spellcheck"
+   ]
+  },
+  {
+   "id": "289283",
+   "kind": "1p3a",
+   "date": "2017-08-13",
+   "url": "https://www.1point3acres.com/bbs/thread-289283-1-1.html",
+   "title": "Thumbtack 店面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "stream-stats"
+   ]
+  },
+  {
+   "id": "285933",
+   "kind": "1p3a",
+   "date": "2017-07-05",
+   "url": "https://www.1point3acres.com/bbs/thread-285933-1-1.html",
+   "title": "thumbtack 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "nearest-palindrome"
+   ]
+  },
+  {
+   "id": "285590",
+   "kind": "1p3a",
+   "date": "2017-06-30",
+   "url": "https://www.1point3acres.com/bbs/thread-285590-1-1.html",
+   "title": "Thumbtack phone interview: amicable numbers + longest collatz sequence",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "number-theory"
+   ]
+  },
+  {
+   "id": "283382",
+   "kind": "1p3a",
+   "date": "2017-06-19",
+   "url": "https://www.1point3acres.com/bbs/thread-283382-1-1.html",
+   "title": "图钉 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "user-groups"
+   ]
+  },
+  {
+   "id": "277770",
+   "kind": "1p3a",
+   "date": "2017-04-27",
+   "url": "https://www.1point3acres.com/bbs/thread-277770-1-1.html",
+   "title": "图钉店面和昂赛特",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "calendar",
+    "todo-scheduler",
+    "trie-search",
+    "topo-sort",
+    "min-window",
+    "sd-misc"
+   ]
+  },
+  {
+   "id": "228526",
+   "kind": "1p3a",
+   "date": "2017-02-13",
+   "url": "https://www.1point3acres.com/bbs/thread-228526-1-1.html",
+   "title": "thumbtack 电面一题",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "nary-serialize"
+   ]
+  },
+  {
+   "id": "215612",
+   "kind": "1p3a",
+   "date": "2016-12-10",
+   "url": "https://www.1point3acres.com/bbs/thread-215612-1-1.html",
+   "title": "Thumber电面+面试总结",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "nearest-palindrome"
+   ]
+  },
+  {
+   "id": "214535",
+   "kind": "1p3a",
+   "date": "2016-12-02",
+   "url": "https://www.1point3acres.com/bbs/thread-214535-1-1.html",
+   "title": "thumbtack电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "trie-search"
+   ]
+  },
+  {
+   "id": "213783",
+   "kind": "1p3a",
+   "date": "2016-11-28",
+   "url": "https://www.1point3acres.com/bbs/thread-213783-1-1.html",
+   "title": "Thumbtack onsite跪经",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "tfidf",
+    "topo-sort",
+    "misc-coding"
+   ]
+  },
+  {
+   "id": "211286",
+   "kind": "1p3a",
+   "date": "2016-11-18",
+   "url": "https://www.1point3acres.com/bbs/thread-211286-1-1.html",
+   "title": "Thumbtack 跪经",
+   "track": "SWE New Grad",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "tfidf",
+    "min-window",
+    "sd-photo"
+   ]
+  },
+  {
+   "id": "210824",
+   "kind": "1p3a",
+   "date": "2016-11-15",
+   "url": "https://www.1point3acres.com/bbs/thread-210824-1-1.html",
+   "title": "Thumbtack 的OA和店面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "stream-stats",
+    "nary-serialize",
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "210595",
+   "kind": "1p3a",
+   "date": "2016-11-14",
+   "url": "https://www.1point3acres.com/bbs/thread-210595-1-1.html",
+   "title": "Thumbtack新鲜面经",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "stream-stats",
+    "number-theory"
+   ]
+  },
+  {
+   "id": "209807",
+   "kind": "1p3a",
+   "date": "2016-11-09",
+   "url": "https://www.1point3acres.com/bbs/thread-209807-1-1.html",
+   "title": "Thumbtack OA",
+   "track": "SWE",
+   "stage": "—",
+   "inScope": false,
+   "note": "OA（仅附件）",
+   "topics": []
+  },
+  {
+   "id": "208568",
+   "kind": "1p3a",
+   "date": "2016-11-01",
+   "url": "https://www.1point3acres.com/bbs/thread-208568-1-1.html",
+   "title": "thumbtack 电面1",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "stream-stats"
+   ]
+  },
+  {
+   "id": "208328",
+   "kind": "1p3a",
+   "date": "2016-10-30",
+   "url": "https://www.1point3acres.com/bbs/thread-208328-1-1.html",
+   "title": "回馈地里 发个以前面的Thumbtack面经",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "tfidf",
+    "trie-search",
+    "stream-stats",
+    "number-theory",
+    "sd-photo",
+    "bq-explain"
+   ]
+  },
+  {
+   "id": "207360",
+   "kind": "1p3a",
+   "date": "2016-10-24",
+   "url": "https://www.1point3acres.com/bbs/thread-207360-1-1.html",
+   "title": "thumbtack onsite",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "line-reflection",
+    "nary-serialize"
+   ]
+  },
+  {
+   "id": "205941",
+   "kind": "1p3a",
+   "date": "2016-10-14",
+   "url": "https://www.1point3acres.com/bbs/thread-205941-1-1.html",
+   "title": "Thumbtack OA 电面",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "stream-stats",
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "202249",
+   "kind": "1p3a",
+   "date": "2016-09-17",
+   "url": "https://www.1point3acres.com/bbs/thread-202249-1-1.html",
+   "title": "Thumtack跪经",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "202172",
+   "kind": "1p3a",
+   "date": "2016-09-16",
+   "url": "https://www.1point3acres.com/bbs/thread-202172-1-1.html",
+   "title": "Thumbtack OA 数据库实现",
+   "track": "SWE",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "202203",
+   "kind": "1p3a",
+   "date": "2016-09-16",
+   "url": "https://www.1point3acres.com/bbs/thread-202203-1-1.html",
+   "title": "thumbtack 面试",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "tfidf",
+    "trie-search",
+    "nearest-palindrome",
+    "stream-stats",
+    "nary-serialize",
+    "sd-exactly-once",
+    "sd-misc"
+   ]
+  },
+  {
+   "id": "201416",
+   "kind": "1p3a",
+   "date": "2016-09-07",
+   "url": "https://www.1point3acres.com/bbs/thread-201416-1-1.html",
+   "title": "求thumbtack OA面经",
+   "track": "SWE",
+   "stage": "—",
+   "inScope": false,
+   "note": "求面经（已屏蔽）",
+   "topics": []
+  },
+  {
+   "id": "193715",
+   "kind": "1p3a",
+   "date": "2016-06-21",
+   "url": "https://www.1point3acres.com/bbs/thread-193715-1-1.html",
+   "title": "Thumbtack front end 电面 跪经",
+   "track": "Frontend",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "side-frontend"
+   ]
+  },
+  {
+   "id": "192173",
+   "kind": "1p3a",
+   "date": "2016-06-02",
+   "url": "https://www.1point3acres.com/bbs/thread-192173-1-1.html",
+   "title": "thumbtack onsite面经",
+   "track": "SWE New Grad",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "sd-exactly-once",
+    "bq-values"
+   ]
+  },
+  {
+   "id": "191095",
+   "kind": "1p3a",
+   "date": "2016-05-19",
+   "url": "https://www.1point3acres.com/bbs/thread-191095-1-1.html",
+   "title": "Thumbtack 电面面经",
+   "track": "SWE",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "stream-stats",
+    "misc-coding"
+   ]
+  },
+  {
+   "id": "182140",
+   "kind": "1p3a",
+   "date": "2016-03-27",
+   "url": "https://www.1point3acres.com/bbs/thread-182140-1-1.html",
+   "title": "Thumbtack onsite面经",
+   "track": "SWE New Grad",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "bq-values"
+   ]
+  },
+  {
+   "id": "180385",
+   "kind": "1p3a",
+   "date": "2016-03-20",
+   "url": "https://www.1point3acres.com/bbs/thread-180385-1-1.html",
+   "title": "Thumbtack OA 跪经",
+   "track": "Mobile (iOS)",
+   "stage": "OA",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "side-mobile"
+   ]
+  },
+  {
+   "id": "174412",
+   "kind": "1p3a",
+   "date": "2016-02-27",
+   "url": "https://www.1point3acres.com/bbs/thread-174412-1-1.html",
+   "title": "Thumbtack onsite面经",
+   "track": "SWE",
+   "stage": "Onsite",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "todo-scheduler",
+    "tfidf",
+    "topo-sort",
+    "nary-serialize"
+   ]
+  },
+  {
+   "id": "171863",
+   "kind": "1p3a",
+   "date": "2016-02-17",
+   "url": "https://www.1point3acres.com/bbs/thread-171863-1-1.html",
+   "title": "Thumbtack OA 电面",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "stream-stats",
+    "oa-simple-db"
+   ]
+  },
+  {
+   "id": "135720",
+   "kind": "1p3a",
+   "date": "2015-06-02",
+   "url": "https://www.1point3acres.com/bbs/thread-135720-1-1.html",
+   "title": "Thumbtack, Uber onsite面经",
+   "track": "SWE",
+   "stage": "—",
+   "inScope": false,
+   "note": "2015 onsite，只说“常见题型”，没写具体题",
+   "topics": []
+  },
+  {
+   "id": "135033",
+   "kind": "1p3a",
+   "date": "2015-05-21",
+   "url": "https://www.1point3acres.com/bbs/thread-135033-1-1.html",
+   "title": "发一个start-up公司Thumbtack的面经-onsite",
+   "track": "SWE New Grad",
+   "stage": "电面",
+   "inScope": true,
+   "note": "",
+   "topics": [
+    "misc-coding",
+    "oa-simple-db"
+   ]
+  }
+ ],
+ "checklist": [
+  {
+   "id": "phone-recent-multipart",
+   "topic": "recent-multipart",
+   "view": "phone",
+   "number": 1,
+   "originLabel": "电面一手 2 篇 · 最近 2026-09"
+  },
+  {
+   "id": "phone-ngram",
+   "topic": "ngram",
+   "view": "phone",
+   "number": 2,
+   "originLabel": "电面一手 1 篇 · 最近 2026"
+  },
+  {
+   "id": "phone-ai-coding",
+   "topic": "ai-coding",
+   "view": "phone",
+   "number": 3,
+   "originLabel": "2026 新形式"
+  },
+  {
+   "id": "phone-calendar",
+   "topic": "calendar",
+   "view": "phone",
+   "number": 4,
+   "originLabel": "电面一手 13 篇 · 最近 2021-06-05"
+  },
+  {
+   "id": "phone-spellcheck",
+   "topic": "spellcheck",
+   "view": "phone",
+   "number": 5,
+   "originLabel": "电面一手 13 篇 · 最近 2019-04-10"
+  },
+  {
+   "id": "phone-stream-stats",
+   "topic": "stream-stats",
+   "view": "phone",
+   "number": 6,
+   "originLabel": "电面一手 9 篇 · 最近 2017-08-13"
+  },
+  {
+   "id": "phone-user-groups",
+   "topic": "user-groups",
+   "view": "phone",
+   "number": 7,
+   "originLabel": "电面一手 8 篇 · 最近 2019-12-05"
+  },
+  {
+   "id": "phone-number-theory",
+   "topic": "number-theory",
+   "view": "phone",
+   "number": 8,
+   "originLabel": "电面一手 8 篇 · 最近 2019-11-26"
+  },
+  {
+   "id": "phone-nearest-palindrome",
+   "topic": "nearest-palindrome",
+   "view": "phone",
+   "number": 9,
+   "originLabel": "电面一手 7 篇 · 最近 2019-02-18"
+  },
+  {
+   "id": "phone-line-reflection",
+   "topic": "line-reflection",
+   "view": "phone",
+   "number": 10,
+   "originLabel": "电面一手 5 篇 · 最近 2019-11-18"
+  },
+  {
+   "id": "phone-map-encode",
+   "topic": "map-encode",
+   "view": "phone",
+   "number": 11,
+   "originLabel": "电面一手 5 篇 · 最近 2018-11-30"
+  },
+  {
+   "id": "phone-trie-search",
+   "topic": "trie-search",
+   "view": "phone",
+   "number": 12,
+   "originLabel": "电面一手 3 篇 · 最近 2024-08-23"
+  },
+  {
+   "id": "phone-distinct-union-iterator",
+   "topic": "distinct-union-iterator",
+   "view": "phone",
+   "number": 13,
+   "originLabel": "电面一手 3 篇 · 最近 2022-03-24"
+  },
+  {
+   "id": "phone-pair-sums",
+   "topic": "pair-sums",
+   "view": "phone",
+   "number": 14,
+   "originLabel": "电面一手 3 篇 · 最近 2019-02-18"
+  },
+  {
+   "id": "phone-misc-coding",
+   "topic": "misc-coding",
+   "view": "phone",
+   "number": 15,
+   "originLabel": "电面一手 2 篇 · 最近 2022-05-27"
+  },
+  {
+   "id": "phone-nary-serialize",
+   "topic": "nary-serialize",
+   "view": "phone",
+   "number": 16,
+   "originLabel": "电面一手 2 篇 · 最近 2017-02-13"
+  },
+  {
+   "id": "phone-grid-paths",
+   "topic": "grid-paths",
+   "view": "phone",
+   "number": 17,
+   "originLabel": "电面一手 1 篇 · 最近 2022-03-03"
+  },
+  {
+   "id": "phone-todo-scheduler",
+   "topic": "todo-scheduler",
+   "view": "phone",
+   "number": 18,
+   "originLabel": "电面一手 1 篇 · 最近 2021-03-24"
+  },
+  {
+   "id": "onsite-sd-photo",
+   "topic": "sd-photo",
+   "view": "onsite",
+   "number": 1,
+   "originLabel": "onsite 一手 7 篇 · 最近 2024-08-23"
+  },
+  {
+   "id": "onsite-sd-exactly-once",
+   "topic": "sd-exactly-once",
+   "view": "onsite",
+   "number": 2,
+   "originLabel": "onsite 一手 4 篇 · 最近 2018-02-27"
+  },
+  {
+   "id": "onsite-sd-misc",
+   "topic": "sd-misc",
+   "view": "onsite",
+   "number": 3,
+   "originLabel": "onsite 一手 4 篇 · 最近 2021-06-28"
+  },
+  {
+   "id": "onsite-sd-feature-flag",
+   "topic": "sd-feature-flag",
+   "view": "onsite",
+   "number": 4,
+   "originLabel": "onsite 一手 3 篇 · 最近 2022-05-27"
+  },
+  {
+   "id": "onsite-sd-catalog-marketplace",
+   "topic": "sd-catalog-marketplace",
+   "view": "onsite",
+   "number": 5,
+   "originLabel": "题库补充 · 无一手面经"
+  },
+  {
+   "id": "onsite-todo-scheduler",
+   "topic": "todo-scheduler",
+   "view": "onsite",
+   "number": 6,
+   "originLabel": "onsite 一手 14 篇 · 最近 2019-09-18"
+  },
+  {
+   "id": "onsite-tfidf",
+   "topic": "tfidf",
+   "view": "onsite",
+   "number": 7,
+   "originLabel": "onsite 一手 9 篇 · 最近 2019-04-08"
+  },
+  {
+   "id": "onsite-topo-sort",
+   "topic": "topo-sort",
+   "view": "onsite",
+   "number": 8,
+   "originLabel": "onsite 一手 7 篇 · 最近 2018-12-03"
+  },
+  {
+   "id": "onsite-misc-coding",
+   "topic": "misc-coding",
+   "view": "onsite",
+   "number": 9,
+   "originLabel": "onsite 一手 7 篇 · 最近 2022-05-27"
+  },
+  {
+   "id": "onsite-clue-game",
+   "topic": "clue-game",
+   "view": "onsite",
+   "number": 10,
+   "originLabel": "onsite 一手 6 篇 · 最近 2022-05-27"
+  },
+  {
+   "id": "onsite-min-window",
+   "topic": "min-window",
+   "view": "onsite",
+   "number": 11,
+   "originLabel": "onsite 一手 6 篇 · 最近 2018-05-14"
+  },
+  {
+   "id": "onsite-user-groups",
+   "topic": "user-groups",
+   "view": "onsite",
+   "number": 12,
+   "originLabel": "onsite 一手 3 篇 · 最近 2019-12-05"
+  },
+  {
+   "id": "onsite-dead-links",
+   "topic": "dead-links",
+   "view": "onsite",
+   "number": 13,
+   "originLabel": "onsite 一手 3 篇 · 最近 2021-06-28"
+  },
+  {
+   "id": "onsite-nary-serialize",
+   "topic": "nary-serialize",
+   "view": "onsite",
+   "number": 14,
+   "originLabel": "onsite 一手 3 篇 · 最近 2016-10-24"
+  },
+  {
+   "id": "onsite-calendar",
+   "topic": "calendar",
+   "view": "onsite",
+   "number": 15,
+   "originLabel": "onsite 一手 2 篇 · 最近 2018-12-02"
+  },
+  {
+   "id": "onsite-ngram",
+   "topic": "ngram",
+   "view": "onsite",
+   "number": 16,
+   "originLabel": "onsite 一手 2 篇 · 最近 2019-12-05"
+  },
+  {
+   "id": "onsite-trie-search",
+   "topic": "trie-search",
+   "view": "onsite",
+   "number": 17,
+   "originLabel": "onsite 一手 2 篇 · 最近 2016-10-30"
+  },
+  {
+   "id": "onsite-distinct-union-iterator",
+   "topic": "distinct-union-iterator",
+   "view": "onsite",
+   "number": 18,
+   "originLabel": "onsite 一手 1 篇 · 最近 2019-09-18"
+  },
+  {
+   "id": "onsite-line-reflection",
+   "topic": "line-reflection",
+   "view": "onsite",
+   "number": 19,
+   "originLabel": "onsite 一手 1 篇 · 最近 2016-10-24"
+  },
+  {
+   "id": "onsite-map-encode",
+   "topic": "map-encode",
+   "view": "onsite",
+   "number": 20,
+   "originLabel": "onsite 一手 1 篇 · 最近 2017-11-21"
+  },
+  {
+   "id": "onsite-bq-explain",
+   "topic": "bq-explain",
+   "view": "onsite",
+   "number": 21,
+   "originLabel": "onsite 一手 3 篇 · 最近 2019-12-05"
+  },
+  {
+   "id": "onsite-bq-values",
+   "topic": "bq-values",
+   "view": "onsite",
+   "number": 22,
+   "originLabel": "onsite 一手 3 篇 · 最近 2026-08"
+  }
+ ]
+}
