@@ -192,7 +192,18 @@
    "match": "题意按原帖",
    "evidence": "historical",
    "count": 16,
-   "latest": "2021-06-05"
+   "latest": "2021-06-05",
+   "ask": [
+    "时间怎么表示？可以用 int 分钟吗？要管时区吗？",
+    "区间是 [start, end) 吗？首尾相接算不算冲突？",
+    "同一个 pro 的事件能互相重叠吗？",
+    "id 谁生成？标题会重复吗？",
+    "事件能跨好几天吗？",
+    "时长为 0 的请求算空闲吗？删除不存在的 id 怎么处理？",
+    "按日期列出时怎么排序？",
+    "规模：一个 pro 还是多个？大概多少事件？",
+    "追问重复事件时：每周固定几天？能跨午夜吗？有结束日期吗？"
+   ]
   },
   {
    "id": "user-groups",
@@ -329,7 +340,15 @@
    "match": "题意按原帖",
    "evidence": "historical",
    "count": 11,
-   "latest": "2019-12-05"
+   "latest": "2019-12-05",
+   "ask": [
+    "要不要包括 All users（空组合）？",
+    "组名怎么表示？os-devices 和 devices-os 算同一组吗？",
+    "空用户返回什么？",
+    "多个用户时要的是并集、笛卡尔积，还是每组人数？",
+    "人数为 0 的组要列出来吗？完全相同的用户算两次吗？",
+    "不同用户的 key 集合可以不一样吗？"
+   ]
   },
   {
    "id": "spellcheck",
@@ -478,7 +497,16 @@
    "match": "题意按原帖",
    "evidence": "historical",
    "count": 13,
-   "latest": "2019-04-10"
+   "latest": "2019-04-10",
+   "ask": [
+    "返回一个词还是全部候选？什么顺序？",
+    "输入本身在字典里，是只返回它自己吗？",
+    "各层优先级：完全匹配 > 大小写 > 元音 > 重复，能混在一起吗？",
+    "y 算元音吗？元音比较也忽略大小写吗？",
+    "重复规则是所有字母都算还是只算元音？先映射元音还是先合并？",
+    "没有匹配时返回什么？",
+    "字典和查询规模多大？"
+   ]
   },
   {
    "id": "todo-scheduler",
@@ -646,7 +674,15 @@
    "match": "题意按原帖",
    "evidence": "historical",
    "count": 15,
-   "latest": "2021-03-24"
+   "latest": "2021-03-24",
+   "ask": [
+    "任务有哪些字段？id 谁生成？",
+    "到期回调谁触发？后台线程还是外部调用 tick(now)？",
+    "已经提前完成的任务，到期还要回调吗？",
+    "回调失败要重试吗？可以先 print 代替吗？",
+    "列表怎么排序？到期时间相同怎么排？",
+    "要考虑多线程吗？"
+   ]
   },
   {
    "id": "tfidf",
@@ -811,7 +847,13 @@
    "match": "题意按原帖",
    "evidence": "recent",
    "count": 4,
-   "latest": "2026"
+   "latest": "2026",
+   "ask": [
+    "gram 能不能跨句子？大小写敏感吗？标点算 token 吗？",
+    "结果用 map 还是 list 返回？要排序吗？",
+    "以短语开头的 gram，长度从短语长度算到 k 吗？短语比 k 长怎么办？",
+    "top-K 并列时怎么排？"
+   ]
   },
   {
    "id": "distinct-union-iterator",
@@ -4723,6 +4765,41 @@
   }
  ],
  "checklist": [
+  {
+   "id": "focus-calendar",
+   "topic": "calendar",
+   "view": "focus",
+   "number": 1,
+   "originLabel": "优先练"
+  },
+  {
+   "id": "focus-spellcheck",
+   "topic": "spellcheck",
+   "view": "focus",
+   "number": 2,
+   "originLabel": "优先练"
+  },
+  {
+   "id": "focus-user-groups",
+   "topic": "user-groups",
+   "view": "focus",
+   "number": 3,
+   "originLabel": "优先练"
+  },
+  {
+   "id": "focus-todo-scheduler",
+   "topic": "todo-scheduler",
+   "view": "focus",
+   "number": 4,
+   "originLabel": "优先练"
+  },
+  {
+   "id": "focus-ngram",
+   "topic": "ngram",
+   "view": "focus",
+   "number": 5,
+   "originLabel": "优先练"
+  },
   {
    "id": "phone-recent-multipart",
    "topic": "recent-multipart",
